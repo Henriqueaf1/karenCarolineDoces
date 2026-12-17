@@ -1,0 +1,22 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/launch.json
+.idea
+
+# Logs
+*.log
+
+# Backup da arquitetura anterior (não versionar)
+backup-nextjs-implementation.zip
+
+# Servidor estático local de visualização (não faz parte do site)
+serve.js
+
+# Acervo bruto original de imagens (preservado localmente, ~150MB).
+# As fotos usadas no site ficam em assets/images (essas SÃO versionadas).
+# A barra inicial ancora na raiz, para não casar com assets/images.
+/images/

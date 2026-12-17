@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+      Karen Caroline Doces | Confeitaria artesanal em Belo Horizonte
+    </title>
+    <meta
+      name="description"
+      content="Doces artesanais em Belo Horizonte: trufas, palhas italianas, alfajores, brownies, bolos e encomendas para festas. Atendemos Barreiro, Ibirité, Contagem e Betim. Peça pelo WhatsApp."
+    />
+    <meta name="author" content="Karen Caroline Doces Artesanais" />
+    <meta name="theme-color" content="#241713" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical (ajustar quando o domínio for registrado) -->
+    <link rel="canonical" href="https://www.karencarolinedoces.com.br/" />
+
+    <!-- Favicon / ícones -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Karen Caroline Doces Artesanais" />
+    <meta
+      property="og:title"
+      content="Karen Caroline Doces | Confeitaria artesanal em Belo Horizonte"
+    />
+    <meta
+      property="og:description"
+      content="Doces artesanais feitos com carinho em Belo Horizonte. Trufas, palhas, alfajores, bolos e encomendas para festas. Peça pelo WhatsApp."
+    />
+    <meta property="og:url" content="https://www.karencarolinedoces.com.br/" />
+    <meta
+      property="og:image"
+      content="https://www.karencarolinedoces.com.br/assets/images/brand/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Karen Caroline Doces | Confeitaria artesanal em Belo Horizonte"
+    />
+    <meta
+      name="twitter:description"
+      content="Doces artesanais feitos com carinho em Belo Horizonte. Peça pelo WhatsApp."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.karencarolinedoces.com.br/assets/images/brand/og-image.jpg"
+    />
+
+    <!-- Fontes: preconnect para carregamento otimizado -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Dados estruturados (Schema.org) — negócio local de confeitaria -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Karen Caroline Doces Artesanais",
+        "description": "Confeitaria artesanal em Belo Horizonte. Trufas, palhas italianas, alfajores, brownies, bolos e encomendas para festas e datas especiais.",
+        "image": "https://www.karencarolinedoces.com.br/assets/images/brand/og-image.jpg",
+        "url": "https://www.karencarolinedoces.com.br/",
+        "telephone": "+5531986779164",
+        "priceRange": "$$",
+        "servesCuisine": "Doces artesanais",
+        "paymentAccepted": "Pix, Dinheiro",
+        "areaServed": [
+          "Belo Horizonte",
+          "Barreiro",
+          "Ibirité",
+          "Contagem",
+          "Betim"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Alameda de Ibirité, 630, Castanheira",
+          "addressLocality": "Belo Horizonte",
+          "addressRegion": "MG",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        "sameAs": [
+          "https://www.instagram.com/kc_docesartesanais"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Link de pular para o conteúdo (acessibilidade) -->
+    <a class="skip-link" href="#hero">Pular para o conteúdo</a>
+
+    <!-- ===================== CABEÇALHO ===================== -->
+    <header class="site-header" id="topo">
+      <div class="container site-header__inner">
+        <a class="brand" href="#topo" aria-label="Karen Caroline Doces — início">
+          <img
+            class="brand__logo"
+            src="assets/images/brand/logo.png"
+            alt="Karen Caroline Doces Artesanais"
+            width="877"
+            height="523"
+          />
+        </a>
+
+        <nav class="nav" aria-label="Navegação principal">
+          <button
+            class="nav__toggle"
+            id="navToggle"
+            aria-expanded="false"
+            aria-controls="navMenu"
+            aria-label="Abrir menu"
+          >
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+          </button>
+
+          <ul class="nav__menu" id="navMenu">
+            <li><a href="#produtos">Doces</a></li>
+            <li id="navNatal" hidden><a href="#natal">Natal</a></li>
+            <li><a href="#encomendas">Encomendas</a></li>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" id="hero">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Confeitaria artesanal · Belo Horizonte</p>
+            <h1 class="hero__title">Pequenos momentos,<br />grandes sabores.</h1>
+            <p class="hero__text">
+              Doces artesanais preparados com carinho para transformar momentos
+              simples em lembranças especiais.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#produtos">Conheça nossos doces</a>
+              <a class="btn btn--outline" href="#encomendas">Faça sua encomenda</a>
+            </div>
+          </div>
+
+          <figure class="hero__media">
+            <img
+              src="assets/images/products/doces-finos.jpg"
+              alt="Composição de diferentes doces artesanais da Karen Caroline"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== DIFERENCIAIS ===================== -->
+      <section class="section diferenciais" id="diferenciais">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow eyebrow--dark">Por que escolher</p>
+            <h2 class="section__title">Feito à mão, do jeito certo</h2>
+          </header>
+          <ul class="features" id="featuresList">
+            <!-- Cards de diferenciais renderizados por js/main.js -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== PRODUTOS ===================== -->
+      <section class="section section--cream produtos" id="produtos">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow eyebrow--dark">Nossos doces</p>
+            <h2 class="section__title">Uma seleção para adoçar o seu dia</h2>
+            <p class="section__lead">
+              Alguns dos nossos queridinhos. Para ver tudo e combinar sua
+              encomenda, fale com a gente pelo WhatsApp.
+            </p>
+          </header>
+
+          <div class="product-filters" id="productFilters" role="group" aria-label="Filtrar doces por categoria">
+            <!-- Chips de filtro renderizados por js/main.js -->
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            <!-- Cards de produtos renderizados por js/main.js -->
+          </div>
+
+          <div class="product-more" id="productMore">
+            <!-- Botão "ver mais" renderizado por js/main.js -->
+          </div>
+
+          <div class="produtos__cta">
+            <a class="btn btn--dark" href="#encomendas">Quero encomendar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NATAL (sazonal) =====================
+           Renderizada por js/main.js APENAS quando há produtos de Natal
+           ativos (products.js → season "natal"). Fica oculta fora de época. -->
+      <section class="section section--natal natal" id="natal" hidden>
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow natal__eyebrow">✦ Coleção de Natal ✦</p>
+            <h2 class="section__title">Cardápio de Natal</h2>
+            <p class="section__lead" id="natalLead">
+              Encomendas natalinas abertas! Sobremesas de 1L servem de 4 a 6
+              pessoas. Garanta a sua pelo WhatsApp.
+            </p>
+          </header>
+
+          <div class="product-grid" id="natalGrid">
+            <!-- Cards de Natal renderizados por js/main.js -->
+          </div>
+
+          <div class="produtos__cta">
+            <a class="btn btn--primary" id="ctaNatal" href="#" target="_blank" rel="noopener"
+              >Encomendar para o Natal</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ENCOMENDAS ===================== -->
+      <section class="section encomendas" id="encomendas">
+        <div class="container encomendas__inner">
+          <div class="encomendas__content">
+            <p class="eyebrow">Encomendas</p>
+            <h2 class="section__title">Doces para as suas ocasiões especiais</h2>
+            <p class="section__lead">
+              Festas, comemorações, presentes ou só uma vontade de doce. Produzimos
+              sob encomenda com cuidado em cada detalhe.
+            </p>
+            <ul class="encomendas__list" id="encomendasList">
+              <!-- Itens renderizados por js/main.js -->
+            </ul>
+            <a class="btn btn--primary" id="ctaOrcamento" href="#contato"
+              >Solicitar orçamento</a
+            >
+          </div>
+          <figure class="encomendas__media">
+            <img
+              src="assets/images/products/doces-finos.jpg"
+              alt="Bandeja de doces finos para festas e eventos"
+              width="600"
+              height="600"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== HISTÓRIA ===================== -->
+      <section class="section section--dark historia" id="historia">
+        <div class="container historia__inner">
+          <figure class="historia__media">
+            <img
+              src="assets/images/products/trufas.jpg"
+              alt="Trufas artesanais da Karen Caroline"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+          </figure>
+          <div class="historia__content">
+            <p class="eyebrow">Nossa história</p>
+            <h2 class="section__title">Um começo de coragem e carinho</h2>
+            <p>
+              A Karen começou a fazer doces pela necessidade de uma renda, mas
+              também pela paixão por cozinhar. No começo, não acreditava muito que
+              conseguiria transformar aquilo em um negócio.
+            </p>
+            <p>
+              Com incentivo e persistência, resolveu começar. Aos poucos, conquistou
+              clientes que voltavam sempre e passou a receber encomendas para datas
+              especiais.
+            </p>
+            <p>
+              Hoje, cada receita carrega esse mesmo cuidado do início — feita à mão,
+              com atenção e carinho.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== GALERIA ===================== -->
+      <section class="section section--cream galeria" id="galeria">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow eyebrow--dark">Galeria</p>
+            <h2 class="section__title">Feitos para dar água na boca</h2>
+          </header>
+          <div class="gallery" id="galleryGrid">
+            <!-- Itens da galeria renderizados por js/main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTATO / LOCALIZAÇÃO ===================== -->
+      <section class="section contato" id="contato">
+        <div class="container contato__inner">
+          <div class="contato__content">
+            <p class="eyebrow">Contato</p>
+            <h2 class="section__title">Vamos adoçar o seu dia?</h2>
+            <p class="section__lead">
+              Faça seu pedido ou tire suas dúvidas pelo WhatsApp. Será um prazer
+              atender você.
+            </p>
+
+            <dl class="contato__info" id="contatoInfo">
+              <!-- Informações de contato renderizadas por js/main.js -->
+            </dl>
+
+            <div class="contato__actions">
+              <a class="btn btn--primary" id="ctaWhatsapp" href="#" rel="noopener">
+                Falar no WhatsApp
+              </a>
+              <a class="btn btn--outline" id="ctaInstagram" href="#" rel="noopener">
+                Seguir no Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="contato__map">
+            <iframe
+              class="contato__map-frame"
+              title="Localização da Karen Caroline Doces em Belo Horizonte"
+              src="https://www.google.com/maps?q=Alameda%20de%20Ibirit%C3%A9%2C%20630%2C%20Castanheira%2C%20Belo%20Horizonte%20-%20MG&output=embed"
+              width="600"
+              height="360"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a
+              class="contato__map-link"
+              id="ctaMaps"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Abrir no Google Maps →</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== RODAPÉ ===================== -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="brand__name">Karen Caroline</span>
+          <span class="brand__sub">Doces Artesanais</span>
+          <p class="site-footer__tag">
+            Doces artesanais feitos com carinho em Belo Horizonte - MG.
+          </p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Rodapé">
+          <a href="#produtos">Doces</a>
+          <a href="#encomendas">Encomendas</a>
+          <a href="#historia">História</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div class="container site-footer__bottom">
+        <p id="footerCopy">Karen Caroline Doces Artesanais</p>
+      </div>
+    </footer>
+
+    <!-- Botão flutuante de WhatsApp -->
+    <a
+      class="whatsapp-fab"
+      id="whatsappFab"
+      href="#"
+      rel="noopener"
+      aria-label="Falar no WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.02c-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.2-8.2s8.2 3.68 8.2 8.2-3.68 8.2-8.2 8.2m4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"
+        />
+      </svg>
+    </a>
+
+    <script src="js/analytics.js"></script>
+    <script src="js/business.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

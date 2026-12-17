@@ -1,0 +1,5 @@
+# Configuração do Netlify.
+# O site é estático e fica na raiz do repositório, então não há build.
+[build]
+  publish = "."
+  command = ""
