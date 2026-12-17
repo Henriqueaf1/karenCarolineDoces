@@ -68,9 +68,13 @@
   function renderFeatures() {
     const list = document.getElementById("featuresList");
     if (!list || !data.FEATURES) return;
-    data.FEATURES.forEach(function (f) {
+    data.FEATURES.forEach(function (f, i) {
       const li = el("li", "feature reveal");
+      const index = String(i + 1).padStart(2, "0");
       li.innerHTML =
+        '<span class="feature__index">' +
+        index +
+        "</span>" +
         '<span class="feature__icon">' +
         (ICONS[f.icon] || "") +
         "</span>" +
@@ -207,38 +211,99 @@
     });
   }
 
+  // Ícone de download (reutilizado nos botões de PDF).
+  const DOWNLOAD_ICON =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/></svg>';
+
   /**
-   * Renderiza a seção de Natal (sazonal). Só exibe a seção, o link do menu
-   * e o CTA se houver produtos de Natal ativos — caso contrário permanece
-   * oculta (fora de época).
+   * Renderiza as coleções sazonais (Natal, Páscoa...) a partir de SEASONS.
+   * Cada estação só aparece se tiver produtos ativos. Cada seção tem:
+   * grade de produtos, botão de encomenda (WhatsApp) e botão de download
+   * do catálogo em PDF ao lado.
    */
-  function renderNatal() {
-    const section = document.getElementById("natal");
-    const grid = document.getElementById("natalGrid");
-    if (!section || !grid || !catalog.seasonalProducts) return;
+  function renderSeasonal() {
+    const host = document.getElementById("seasonalSections");
+    const seasons = data.SEASONS || [];
+    if (!host || !catalog.seasonalProducts || !seasons.length) return;
 
-    const items = catalog.seasonalProducts("natal");
-    if (!items.length) return; // fora de época: mantém hidden.
+    const navItem = document.getElementById("navSeasonal");
+    const navLinks = [];
 
-    items.forEach(function (p) {
-      grid.appendChild(productCard(p));
-    });
+    seasons
+      .slice()
+      .sort(function (a, b) {
+        return (a.order || 0) - (b.order || 0);
+      })
+      .forEach(function (season) {
+        const items = catalog.seasonalProducts(season.id);
+        if (!items.length) return; // fora de época.
 
-    section.hidden = false;
-    const navItem = document.getElementById("navNatal");
-    if (navItem) navItem.hidden = false;
+        const section = el(
+          "section",
+          "section section--seasonal section--" + season.id
+        );
+        section.id = season.id;
+        section.setAttribute("aria-label", season.title);
 
-    const cta = document.getElementById("ctaNatal");
-    if (cta) {
-      cta.setAttribute(
-        "href",
-        waLink(
-          "Olá! Gostaria de fazer uma encomenda do cardápio de Natal da Karen Caroline Doces."
-        )
-      );
+        const container = el("div", "container");
+
+        // Cabeçalho da estação.
+        const head = el("header", "section__head");
+        head.innerHTML =
+          '<p class="eyebrow seasonal__eyebrow">' +
+          esc(season.eyebrow) +
+          "</p>" +
+          '<h2 class="section__title">' +
+          esc(season.title) +
+          "</h2>" +
+          '<p class="section__lead">' +
+          esc(season.lead) +
+          "</p>";
+        container.appendChild(head);
+
+        // Grade de produtos.
+        const grid = el("div", "product-grid");
+        items.forEach(function (p) {
+          grid.appendChild(productCard(p));
+        });
+        container.appendChild(grid);
+
+        // CTAs: encomendar (WhatsApp) + baixar catálogo (PDF).
+        const cta = el("div", "produtos__cta produtos__cta--dual");
+        const order = el("a", "btn btn--primary");
+        order.setAttribute("href", waLink(season.orderMessage));
+        order.setAttribute("target", "_blank");
+        order.setAttribute("rel", "noopener");
+        order.textContent =
+          "Encomendar " + (season.id === "natal" ? "para o Natal" : "para a Páscoa");
+        cta.appendChild(order);
+
+        if (season.pdf) {
+          const dl = el("a", "btn btn--ghost");
+          dl.setAttribute("href", season.pdf);
+          dl.setAttribute("download", "");
+          dl.setAttribute("target", "_blank");
+          dl.setAttribute("rel", "noopener");
+          dl.innerHTML = DOWNLOAD_ICON + " Baixar catálogo (PDF)";
+          cta.appendChild(dl);
+        }
+        container.appendChild(cta);
+
+        section.appendChild(container);
+        host.appendChild(section);
+
+        // Guarda um link de menu para esta estação ativa.
+        const label = season.id === "natal" ? "Natal" : "Páscoa";
+        navLinks.push('<a href="#' + season.id + '">' + label + "</a>");
+
+        applyReveal(grid.querySelectorAll(".reveal"));
+      });
+
+    // Mostra no menu um link para cada coleção sazonal ativa.
+    if (navItem && navLinks.length) {
+      navItem.innerHTML = navLinks.join("");
+      navItem.hidden = false;
     }
-
-    applyReveal(grid.querySelectorAll(".reveal"));
   }
 
   function renderGallery() {
@@ -330,6 +395,20 @@
 
   function initScrollReveal() {
     applyReveal(document.querySelectorAll(".reveal"));
+  }
+
+  /* -----------------------------------------------------------------------
+     Header: muda para fundo escuro ao rolar (sobre o hero começa transparente)
+     ----------------------------------------------------------------------- */
+  function initHeaderScroll() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    function onScroll() {
+      if (window.scrollY > 40) header.classList.add("is-scrolled");
+      else header.classList.remove("is-scrolled");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   /* -----------------------------------------------------------------------
@@ -477,13 +556,14 @@
   function init() {
     renderFeatures();
     renderProducts();
-    renderNatal();
+    renderSeasonal();
     renderOrderTypes();
     renderGallery();
     renderContactInfo();
     initMobileMenu();
     initContactLinks();
     initScrollReveal();
+    initHeaderScroll();
     initTracking();
   }
 

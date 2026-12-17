@@ -161,6 +161,14 @@ button {
   color: var(--color-text-light);
 }
 
+/* Barra de diferenciais — faixa clara logo após o hero escuro, como na
+   referência: cada item numerado, separados por linha vertical. */
+.diferenciais {
+  background-color: var(--color-offwhite);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  border-bottom: 1px solid rgba(36, 23, 19, 0.08);
+}
+
 .section__head {
   max-width: 44rem;
   margin-inline: auto;
@@ -261,6 +269,18 @@ button {
   background-color: var(--color-brown);
 }
 
+/* Botão "fantasma" (borda fina clara) — usado para baixar o catálogo nas
+   seções sazonais escuras. */
+.btn--ghost {
+  border: 1px solid rgba(198, 163, 106, 0.6);
+  color: var(--color-gold);
+  background-color: transparent;
+}
+.btn--ghost:hover {
+  background-color: rgba(198, 163, 106, 0.14);
+  border-color: var(--color-gold);
+}
+
 .btn--outline {
   border: 1px solid currentColor;
   color: var(--color-chocolate);
@@ -284,12 +304,21 @@ button {
    5. Cabeçalho + navegação
    -------------------------------------------------------------------------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  background-color: rgba(252, 250, 246, 0.88);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(36, 23, 19, 0.08);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition-base),
+    border-color var(--transition-base), backdrop-filter var(--transition-base);
+}
+/* Ao rolar (classe adicionada via JS), o header ganha fundo escuro com blur. */
+.site-header.is-scrolled {
+  background-color: rgba(20, 13, 9, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom-color: rgba(198, 163, 106, 0.18);
 }
 
 .site-header__inner {
@@ -308,6 +337,11 @@ button {
   height: 64px;
   width: auto;
   object-fit: contain;
+  /* A logo é tinta escura sobre transparente; sobre o hero escuro,
+     invertemos para que apareça clara. Ao rolar, o header fica escuro e
+     mantém a logo clara. */
+  filter: brightness(0) invert(1);
+  transition: filter var(--transition-base);
 }
 @media (max-width: 560px) {
   .brand__logo {
@@ -338,11 +372,17 @@ button {
   align-items: center;
   gap: clamp(1rem, 2.5vw, 2.25rem);
 }
+/* Item sazonal pode conter 1+ links (Natal, Páscoa). */
+#navSeasonal {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+}
 .nav__menu a {
   font-size: var(--fs-300);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-dark);
+  color: var(--color-text-light);
   position: relative;
   padding-block: 0.25rem;
   transition: color var(--transition-base);
@@ -375,33 +415,66 @@ button {
 .nav__toggle-bar {
   width: 26px;
   height: 2px;
-  background-color: var(--color-chocolate);
+  background-color: var(--color-text-light);
   transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
 /* --------------------------------------------------------------------------
-   6. Hero
+   6. Hero (escuro, dramático — referência KĀYA)
    -------------------------------------------------------------------------- */
 .hero {
-  background: linear-gradient(180deg, var(--color-offwhite), var(--color-cream));
-  padding-block: clamp(2.5rem, 7vw, 5rem);
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 72% 42%,
+      rgba(123, 78, 46, 0.45),
+      transparent 55%
+    ),
+    linear-gradient(160deg, #2c1c13 0%, var(--color-chocolate) 45%, #140d09 100%);
+  color: var(--color-text-light);
+  /* Compensa o header fixo. */
+  padding-top: calc(var(--header-height) + clamp(1.5rem, 5vw, 3.5rem));
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  overflow: hidden;
 }
 .hero__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
+  min-height: min(78vh, 760px);
+}
+.hero .eyebrow {
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero .eyebrow::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background-color: var(--color-gold);
+  opacity: 0.6;
 }
 .hero__title {
   font-size: var(--fs-900);
-  color: var(--color-chocolate);
+  color: var(--color-text-light);
   margin-bottom: var(--space-md);
+  letter-spacing: -0.01em;
+}
+/* Dá o toque editorial: a 2ª linha do título em itálico cursivo. */
+.hero__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-cream);
 }
 .hero__text {
   font-size: var(--fs-500);
-  max-width: 34ch;
-  color: var(--color-text-dark);
-  opacity: 0.85;
+  max-width: 36ch;
+  color: var(--color-text-light);
+  opacity: 0.82;
   margin-bottom: var(--space-md);
 }
 .hero__actions {
@@ -409,10 +482,58 @@ button {
   flex-wrap: wrap;
   gap: var(--space-sm);
 }
+.hero__note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: var(--space-md);
+  font-size: var(--fs-300);
+  color: var(--color-text-light);
+  opacity: 0.7;
+}
+.hero__media {
+  position: relative;
+}
 .hero__media img {
   width: 100%;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+/* Selo "sabor em destaque" sobre a imagem. */
+.hero__badge {
+  position: absolute;
+  left: -1.5rem;
+  bottom: 2rem;
+  background-color: rgba(20, 13, 9, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(198, 163, 106, 0.35);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 15rem;
+}
+.hero__badge span {
+  display: block;
+}
+.hero__badge .hero__badge-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.hero__badge .hero__badge-value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-400);
+  color: var(--color-text-light);
+}
+.hero__badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-caramel);
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -420,35 +541,64 @@ button {
    -------------------------------------------------------------------------- */
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
 }
 .feature {
-  text-align: center;
-  padding: var(--space-md) var(--space-sm);
+  position: relative;
+  padding: var(--space-sm) clamp(1.25rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+/* Divisória vertical entre itens (estilo editorial da referência). */
+.feature + .feature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background-color: rgba(36, 23, 19, 0.12);
+}
+/* Número de índice (01, 02...) acima do título. */
+.feature__index {
+  font-size: var(--fs-300);
+  color: var(--color-caramel);
+  letter-spacing: 0.1em;
 }
 .feature__icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto var(--space-sm);
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-cream);
+  position: absolute;
+  top: var(--space-sm);
+  right: clamp(1.25rem, 2.5vw, 2rem);
   color: var(--color-caramel);
+  opacity: 0.7;
 }
 .feature__icon svg {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
 }
 .feature__title {
-  font-size: var(--fs-600);
+  font-size: var(--fs-500);
   color: var(--color-chocolate);
-  margin-bottom: 0.4rem;
+  font-weight: 600;
+  max-width: 14ch;
 }
 .feature__text {
-  font-size: var(--fs-400);
-  opacity: 0.8;
+  font-size: var(--fs-300);
+  opacity: 0.75;
+}
+@media (max-width: 680px) {
+  .feature + .feature::before {
+    display: none;
+  }
+  .feature {
+    border-top: 1px solid rgba(36, 23, 19, 0.1);
+    padding-block: var(--space-md);
+  }
+  .feature:first-child {
+    border-top: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -561,49 +711,61 @@ button {
   background-color: var(--color-caramel);
   color: #fff;
 }
+.produtos__cta--dual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  align-items: center;
+}
 .produtos__cta {
   text-align: center;
   margin-top: clamp(2rem, 5vw, 3rem);
 }
 
 /* --------------------------------------------------------------------------
-   8b. Natal (seção sazonal)
-   Tema festivo e discreto sobre o chocolate profundo da marca.
+   8b. Coleções sazonais (Natal / Páscoa)
+   Tema festivo sobre o chocolate profundo da marca. Cada estação tem um
+   acento próprio (verde natalino / tons suaves de Páscoa).
    -------------------------------------------------------------------------- */
-.section--natal {
-  background:
-    radial-gradient(
-      circle at 15% 0%,
-      rgba(123, 92, 58, 0.35),
-      transparent 55%
-    ),
-    radial-gradient(
-      circle at 85% 100%,
-      rgba(90, 110, 70, 0.28),
-      transparent 55%
-    ),
-    var(--color-chocolate);
+.section--seasonal {
   color: var(--color-text-light);
   border-block: 1px solid rgba(198, 163, 106, 0.3);
 }
-.section--natal .section__title {
+.section--seasonal .section__title {
   color: var(--color-text-light);
 }
-.section--natal .section__lead {
+.section--seasonal .section__lead {
   color: var(--color-text-light);
   opacity: 0.85;
 }
-.natal__eyebrow {
+.seasonal__eyebrow {
   color: var(--color-gold);
   letter-spacing: 0.18em;
 }
-/* Cards de Natal: fundo claro para destacar as fotos, com borda dourada. */
-.section--natal .product-card {
+/* Cards: fundo claro para destacar as fotos, com borda dourada. */
+.section--seasonal .product-card {
   background-color: var(--color-offwhite);
   border: 1px solid rgba(198, 163, 106, 0.5);
 }
-.section--natal .product-card__name {
+.section--seasonal .product-card__name {
   color: var(--color-chocolate);
+}
+
+/* Natal — acento verde natalino + dourado. */
+.section--natal {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(123, 92, 58, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(90, 110, 70, 0.28), transparent 55%),
+    var(--color-chocolate);
+}
+
+/* Páscoa — acento mais quente/caramelo, suave. */
+.section--pascoa {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(183, 123, 75, 0.4), transparent 55%),
+    radial-gradient(circle at 82% 100%, rgba(198, 163, 106, 0.3), transparent 55%),
+    var(--color-brown);
 }
 
 /* --------------------------------------------------------------------------
@@ -833,7 +995,29 @@ button {
   .contato__inner {
     grid-template-columns: 1fr;
   }
-  .hero__media,
+  .hero__inner {
+    min-height: 0;
+    text-align: center;
+  }
+  .hero .eyebrow,
+  .hero__actions {
+    justify-content: center;
+  }
+  .hero__text,
+  .hero__note {
+    margin-inline: auto;
+  }
+  .hero__note {
+    justify-content: center;
+  }
+  .hero__media {
+    order: -1;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .hero__badge {
+    left: 1rem;
+  }
   .encomendas__media {
     order: -1;
   }
@@ -851,9 +1035,10 @@ button {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    background-color: var(--color-offwhite);
+    background-color: rgba(20, 13, 9, 0.97);
+    backdrop-filter: blur(12px);
     padding: var(--space-sm) var(--container-pad) var(--space-md);
-    border-bottom: 1px solid rgba(36, 23, 19, 0.1);
+    border-bottom: 1px solid rgba(198, 163, 106, 0.2);
     box-shadow: var(--shadow-md);
     transform: translateY(-120%);
     transition: transform var(--transition-base);
@@ -868,7 +1053,7 @@ button {
     display: block;
     width: 100%;
     padding-block: 0.85rem;
-    border-bottom: 1px solid rgba(36, 23, 19, 0.06);
+    border-bottom: 1px solid rgba(248, 243, 236, 0.1);
   }
 
   /* Toggle vira "X" quando aberto */

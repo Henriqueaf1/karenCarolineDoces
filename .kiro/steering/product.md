@@ -85,6 +85,20 @@ Sobremesas de 1L servem de 4 a 6 pessoas. Lembrancinhas têm preço
 promocional a partir de 30 unidades. Para esconder a coleção fora de época,
 basta marcar os itens `season: "natal"` como `isActive: false`.
 
+### Coleções sazonais — como funcionam
+
+- Config em `SEASONS` (`js/products.js`): rótulo, texto, PDF do catálogo e
+  mensagem de WhatsApp de cada estação.
+- Cada seção (`#natal`, `#pascoa`) só aparece quando há produtos daquela
+  estação com `isActive: true`. Caso contrário, nem a seção nem o link do
+  menu são exibidos.
+- Cada seção tem botão **Encomendar** (WhatsApp) + **Baixar catálogo (PDF)**
+  (`assets/catalogs/`).
+- **Páscoa está ATIVADA temporariamente** para pré-visualização, mesmo fora
+  de época. Para ocultar, marque os itens `season: "pascoa"` como
+  `isActive: false`. Produtos de Páscoa sem preço confirmado exibem
+  "Sob consulta".
+
 ## História da marca
 
 A Karen começou a produzir doces pela necessidade de uma renda, mas também

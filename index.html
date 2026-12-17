@@ -145,7 +145,9 @@
 
           <ul class="nav__menu" id="navMenu">
             <li><a href="#produtos">Doces</a></li>
-            <li id="navNatal" hidden><a href="#natal">Natal</a></li>
+            <li id="navSeasonal" hidden>
+              <!-- Links de coleções sazonais ativas inseridos por js/main.js -->
+            </li>
             <li><a href="#encomendas">Encomendas</a></li>
             <li><a href="#historia">História</a></li>
             <li><a href="#galeria">Galeria</a></li>
@@ -161,7 +163,9 @@
         <div class="container hero__inner">
           <div class="hero__content">
             <p class="eyebrow">Confeitaria artesanal · Belo Horizonte</p>
-            <h1 class="hero__title">Pequenos momentos,<br />grandes sabores.</h1>
+            <h1 class="hero__title">
+              Pequenos momentos,<em>grandes sabores.</em>
+            </h1>
             <p class="hero__text">
               Doces artesanais preparados com carinho para transformar momentos
               simples em lembranças especiais.
@@ -170,14 +174,21 @@
               <a class="btn btn--primary" href="#produtos">Conheça nossos doces</a>
               <a class="btn btn--outline" href="#encomendas">Faça sua encomenda</a>
             </div>
+            <p class="hero__note">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 7h13v8H3zM16 10h3l2 2v3h-5" stroke-linejoin="round" />
+                <circle cx="7" cy="17" r="1.5" /><circle cx="18" cy="17" r="1.5" />
+              </svg>
+              Entregas combinadas pelo WhatsApp em BH e região
+            </p>
           </div>
 
           <figure class="hero__media">
             <img
-              src="assets/images/products/doces-finos.jpg"
+              src="assets/images/products/trufas.jpg"
               alt="Composição de diferentes doces artesanais da Karen Caroline"
-              width="1200"
-              height="900"
+              width="1080"
+              height="1350"
               fetchpriority="high"
             />
           </figure>
@@ -185,14 +196,10 @@
       </section>
 
       <!-- ===================== DIFERENCIAIS ===================== -->
-      <section class="section diferenciais" id="diferenciais">
+      <section class="section diferenciais" id="diferenciais" aria-label="Diferenciais">
         <div class="container">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--dark">Por que escolher</p>
-            <h2 class="section__title">Feito à mão, do jeito certo</h2>
-          </header>
           <ul class="features" id="featuresList">
-            <!-- Cards de diferenciais renderizados por js/main.js -->
+            <!-- Itens de diferenciais renderizados por js/main.js -->
           </ul>
         </div>
       </section>
@@ -227,31 +234,11 @@
         </div>
       </section>
 
-      <!-- ===================== NATAL (sazonal) =====================
-           Renderizada por js/main.js APENAS quando há produtos de Natal
-           ativos (products.js → season "natal"). Fica oculta fora de época. -->
-      <section class="section section--natal natal" id="natal" hidden>
-        <div class="container">
-          <header class="section__head">
-            <p class="eyebrow natal__eyebrow">✦ Coleção de Natal ✦</p>
-            <h2 class="section__title">Cardápio de Natal</h2>
-            <p class="section__lead" id="natalLead">
-              Encomendas natalinas abertas! Sobremesas de 1L servem de 4 a 6
-              pessoas. Garanta a sua pelo WhatsApp.
-            </p>
-          </header>
-
-          <div class="product-grid" id="natalGrid">
-            <!-- Cards de Natal renderizados por js/main.js -->
-          </div>
-
-          <div class="produtos__cta">
-            <a class="btn btn--primary" id="ctaNatal" href="#" target="_blank" rel="noopener"
-              >Encomendar para o Natal</a
-            >
-          </div>
-        </div>
-      </section>
+      <!-- ============== COLEÇÕES SAZONAIS (Natal / Páscoa) ==============
+           Renderizadas por js/main.js a partir de SEASONS (products.js).
+           Cada estação só aparece quando tem produtos ativos. Container
+           preenchido dinamicamente. -->
+      <div id="seasonalSections"></div>
 
       <!-- ===================== ENCOMENDAS ===================== -->
       <section class="section encomendas" id="encomendas">

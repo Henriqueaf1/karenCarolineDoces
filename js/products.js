@@ -229,7 +229,7 @@ const PRODUCTS = [
     description:
       "Camadas de creme aerado de Ninho, geleia caseira de abacaxi, biscoito champanhe e chantininho com coco tostado (opcional) (1L).",
     price: 125.9,
-    image: "assets/images/seasonal/natal-sobremesas-1.jpg",
+    image: "assets/images/seasonal/natal-abacaxi.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -242,7 +242,7 @@ const PRODUCTS = [
     description:
       "Creme aerado de brigadeiro gourmet branco trufado com brigadeiro 33% cacau, biscoito champanhe e chantininho com ouro branco (1L).",
     price: 115.9,
-    image: "assets/images/seasonal/natal-ferrero.jpg",
+    image: "assets/images/seasonal/natal-ouro-branco.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -255,7 +255,7 @@ const PRODUCTS = [
     description:
       "Mousse aerado de maracujá com merengue suíço, camadas de brigadeiro gourmet 33% cacau e brigadeiro ao leite (1L).",
     price: 110.0,
-    image: "assets/images/seasonal/natal-sobremesas-1.jpg",
+    image: "assets/images/seasonal/natal-maracuja.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -268,7 +268,7 @@ const PRODUCTS = [
     description:
       "Base de farofa crocante de biscoitos, mousse de limão em merengue suíço e chantininho com raspas de limão (1L).",
     price: 85.9,
-    image: "assets/images/seasonal/natal-sobremesas-1.jpg",
+    image: "assets/images/seasonal/natal-torta-limao.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -281,7 +281,7 @@ const PRODUCTS = [
     description:
       "Uvas frescas em creme de brigadeiro gourmet branco, finalizadas com ganache de chocolate blend (1L).",
     price: 85.9,
-    image: "assets/images/seasonal/natal-bombom-uva.jpg",
+    image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -294,7 +294,7 @@ const PRODUCTS = [
     description:
       "Morangos frescos com brigadeiro gourmet 33% cacau e cobertura de ganache e brigadeiro ao leite (1L).",
     price: 85.9,
-    image: "assets/images/seasonal/natal-bombom-uva.jpg",
+    image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -307,7 +307,7 @@ const PRODUCTS = [
     description:
       "Morangos frescos em cremoso brigadeiro gourmet de Ninho, finalizados com chantininho (1L).",
     price: 85.9,
-    image: "assets/images/seasonal/natal-bombom-uva.jpg",
+    image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -320,7 +320,7 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro 33% cacau, brigadeiro ao leite, ninho com Nutella e doce de leite. Preço por unidade — promocional a partir de 30 un.",
     price: 12.0,
-    image: "assets/images/seasonal/natal-lembrancinhas.jpg",
+    image: "assets/images/seasonal/natal-alfajor.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -333,7 +333,7 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro gourmet, brigadeiro Ninho e ninho com Nutella. Preço por unidade — promocional a partir de 30 un.",
     price: 15.0,
-    image: "assets/images/seasonal/natal-lembrancinhas.jpg",
+    image: "assets/images/seasonal/natal-brownie.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -346,7 +346,7 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro 33% cacau, ao leite, ninho com Nutella, doce de leite, maracujá com Nutella e dois amores. Preço por unidade — promocional a partir de 30 un.",
     price: 15.0,
-    image: "assets/images/seasonal/natal-lembrancinhas.jpg",
+    image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -354,16 +354,46 @@ const PRODUCTS = [
     order: 12,
   },
 
-  // ---- Páscoa (fora de época: isActive: false) ----
+  /* ---- Coleção de PÁSCOA ----
+     ATIVADA TEMPORARIAMENTE para pré-visualização (fora de época real).
+     Para ocultar, marque estes itens como isActive: false. */
   {
-    id: "ovos-pascoa",
-    name: "Ovos de Páscoa",
-    description: "Ovos artesanais da coleção de Páscoa. Encomendas na época.",
+    id: "pascoa-ovo-colher",
+    name: "Ovo de colher",
+    description:
+      "Casca de chocolate recheada com creme no sabor escolhido. Cremoso e para comer de colher.",
+    image: "assets/images/seasonal/pascoa-ovo-colher.jpg",
     category: "pascoa",
     isSeasonal: true,
     season: "pascoa",
-    isActive: false,
+    isActive: true,
+    featured: true,
     order: 1,
+  },
+  {
+    id: "pascoa-ovo-tradicional",
+    name: "Ovo de Páscoa tradicional",
+    description:
+      "Ovo de chocolate ao leite, embalado com laço. Opção com brinde para presentear as crianças.",
+    image: "assets/images/seasonal/pascoa-ovo-tradicional.jpg",
+    category: "pascoa",
+    isSeasonal: true,
+    season: "pascoa",
+    isActive: true,
+    featured: true,
+    order: 2,
+  },
+  {
+    id: "pascoa-ovo-gourmet",
+    name: "Ovo gourmet",
+    description:
+      "Ovo artesanal com acabamento especial e recheios gourmet. Detalhes e sabores combinados pelo WhatsApp.",
+    image: "assets/images/seasonal/pascoa-ovo-gourmet.jpg",
+    category: "pascoa",
+    isSeasonal: true,
+    season: "pascoa",
+    isActive: true,
+    order: 3,
   },
 ];
 
@@ -409,6 +439,35 @@ const GALLERY = [
   { image: "assets/images/gallery/g6.jpg", alt: "Brownies artesanais" },
   { image: "assets/images/gallery/g7.jpg", alt: "Morangos do amor" },
   { image: "assets/images/gallery/g8.jpg", alt: "Bolos de pote em camadas" },
+];
+
+/* ----------------------- Coleções sazonais (config) ----------------------
+   Cada estação define rótulo, texto, PDF do catálogo e mensagem de
+   WhatsApp. A seção só aparece quando há produtos ativos daquela estação.
+   Ordem define a prioridade quando mais de uma estiver ativa. */
+const SEASONS = [
+  {
+    id: "natal",
+    eyebrow: "✦ Coleção de Natal ✦",
+    title: "Cardápio de Natal",
+    lead:
+      "Encomendas natalinas abertas! Sobremesas de 1L servem de 4 a 6 pessoas. Garanta a sua pelo WhatsApp.",
+    pdf: "assets/catalogs/catalogo-natal.pdf",
+    orderMessage:
+      "Olá! Gostaria de fazer uma encomenda do cardápio de Natal da Karen Caroline Doces.",
+    order: 1,
+  },
+  {
+    id: "pascoa",
+    eyebrow: "✦ Coleção de Páscoa ✦",
+    title: "Cardápio de Páscoa",
+    lead:
+      "Ovos e delícias de Páscoa artesanais. Faça sua encomenda pelo WhatsApp e baixe o catálogo completo.",
+    pdf: "assets/catalogs/catalogo-pascoa.pdf",
+    orderMessage:
+      "Olá! Gostaria de fazer uma encomenda do cardápio de Páscoa da Karen Caroline Doces.",
+    order: 2,
+  },
 ];
 
 /* ------------------------------ Seletores -------------------------------- */
@@ -467,6 +526,7 @@ window.KCD.data = {
   FEATURES: FEATURES,
   ORDER_TYPES: ORDER_TYPES,
   GALLERY: GALLERY,
+  SEASONS: SEASONS,
 };
 window.KCD.catalog = {
   activeProducts: activeProducts,
