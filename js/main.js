@@ -830,7 +830,6 @@
     const autoSelectors = [
       ".section__head",
       ".hero__content",
-      ".hero__media",
       ".encomendas__content",
       ".encomendas__media",
       ".historia__media",

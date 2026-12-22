@@ -736,6 +736,11 @@ button {
   .product-card__media {
     height: 280px;
   }
+  /* No celular mostra o doce inteiro, sem cortar (deixa borda se precisar). */
+  .product-card__media img {
+    object-fit: contain;
+    object-position: center;
+  }
 }
 .product-card__body {
   padding: var(--space-sm) var(--space-sm) var(--space-md);
@@ -1316,6 +1321,15 @@ button {
     order: -1;
     max-width: 440px;
     margin-inline: auto;
+    width: 100%;
+  }
+  /* Garante o banner visível no mobile (menor, mas presente). */
+  .hero-banner {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
   }
   .hero__badge {
     left: 1rem;
