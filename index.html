@@ -149,8 +149,8 @@
               <!-- Links de coleções sazonais ativas inseridos por js/main.js -->
             </li>
             <li><a href="#encomendas">Encomendas</a></li>
+            <li><a href="#galeria">Bolos</a></li>
             <li><a href="#historia">História</a></li>
-            <li><a href="#galeria">Galeria</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
         </nav>
@@ -184,13 +184,9 @@
           </div>
 
           <figure class="hero__media">
-            <img
-              src="assets/images/products/trufas.jpg"
-              alt="Composição de diferentes doces artesanais da Karen Caroline"
-              width="1080"
-              height="1350"
-              fetchpriority="high"
-            />
+            <div class="hero-banner" id="heroBanner" aria-label="Fotos dos doces da Karen Caroline">
+              <!-- Slides do banner inicial renderizados por js/main.js -->
+            </div>
           </figure>
         </div>
       </section>
@@ -228,8 +224,9 @@
             <!-- Botão "ver mais" renderizado por js/main.js -->
           </div>
 
-          <div class="produtos__cta">
+          <div class="produtos__cta produtos__cta--dual" id="produtosCta">
             <a class="btn btn--dark" href="#encomendas">Quero encomendar</a>
+            <!-- Botão de download do cardápio renderizado por js/main.js -->
           </div>
         </div>
       </section>
@@ -269,15 +266,32 @@
         </div>
       </section>
 
+      <!-- ===================== BOLOS DE ANIVERSÁRIO ===================== -->
+      <section class="section section--cream bolos-aniversario" id="galeria">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow eyebrow--dark">Bolos de aniversário</p>
+            <h2 class="section__title">Para tornar a data ainda mais doce</h2>
+            <p class="section__lead">
+              Bolos feitos à mão para a sua comemoração. Deslize para ver alguns
+              dos que já preparamos.
+            </p>
+          </header>
+          <div class="carousel" id="cakesCarousel" aria-label="Bolos de aniversário">
+            <!-- Carrossel renderizado por js/main.js -->
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== HISTÓRIA ===================== -->
       <section class="section section--dark historia" id="historia">
         <div class="container historia__inner">
           <figure class="historia__media">
             <img
-              src="assets/images/products/trufas.jpg"
-              alt="Trufas artesanais da Karen Caroline"
-              width="900"
-              height="900"
+              src="assets/images/arts/Sobre nos.jpg"
+              alt="Ilustração da Karen e do parceiro preparando um bolo na cozinha"
+              width="1024"
+              height="1489"
               loading="lazy"
             />
           </figure>
@@ -285,32 +299,44 @@
             <p class="eyebrow">Nossa história</p>
             <h2 class="section__title">Um começo de coragem e carinho</h2>
             <p>
-              A Karen começou a fazer doces pela necessidade de uma renda, mas
-              também pela paixão por cozinhar. No começo, não acreditava muito que
-              conseguiria transformar aquilo em um negócio.
+              Tudo começou de uma forma simples: entre a necessidade de uma renda e
+              o prazer de estar na cozinha, nasceu o desejo de transformar o amor por
+              fazer doces em algo maior.
             </p>
             <p>
-              Com incentivo e persistência, resolveu começar. Aos poucos, conquistou
-              clientes que voltavam sempre e passou a receber encomendas para datas
-              especiais.
+              Mas esse amor pela cozinha não nasceu de repente. Ele também tem raízes
+              nas lembranças de família, especialmente na figura do querido Sr. Assis,
+              seu avô, que preparava com tanto carinho aquele inesquecível bolo em
+              formato de coração. Mais do que um bolo, era uma demonstração de afeto,
+              daquelas que permanecem na memória e nos ensinam que cozinhar também é
+              uma forma de amar.
             </p>
             <p>
-              Hoje, cada receita carrega esse mesmo cuidado do início — feita à mão,
-              com atenção e carinho.
+              No início, Karen não imaginava até onde aquilo poderia chegar. Havia
+              dúvidas, inseguranças e o receio de não conseguir. Mas, com incentivo,
+              coragem e persistência, decidiu dar o primeiro passo.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== GALERIA ===================== -->
-      <section class="section section--cream galeria" id="galeria">
-        <div class="container">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--dark">Galeria</p>
-            <h2 class="section__title">Feitos para dar água na boca</h2>
-          </header>
-          <div class="gallery" id="galleryGrid">
-            <!-- Itens da galeria renderizados por js/main.js -->
+            <p>
+              O que começou pequeno foi ganhando forma a cada receita, a cada
+              encomenda e, principalmente, a cada cliente que voltava. Aos poucos,
+              aquele sonho que parecia distante começou a se tornar realidade.
+            </p>
+            <p>
+              Hoje, cada doce carrega um pedacinho dessa história: a paixão que veio
+              das lembranças de família, a coragem de começar e o carinho de quem
+              encontrou na confeitaria uma maneira de levar felicidade a outras
+              pessoas.
+            </p>
+            <p>
+              São receitas preparadas artesanalmente, com dedicação, delicadeza e o
+              mesmo amor que um dia esteve presente naquele bolo em formato de coração
+              do Sr. Assis.
+            </p>
+            <p>
+              Porque, para nós, fazer doces nunca foi apenas sobre ingredientes. É
+              sobre preservar memórias, criar novos momentos especiais e transmitir,
+              em cada detalhe, um pouco do amor que nos trouxe até aqui.
+            </p>
           </div>
         </div>
       </section>

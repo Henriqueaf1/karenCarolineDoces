@@ -50,11 +50,32 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Formata preço no padrão brasileiro (R$ 6,50 / A partir de R$ 8,00).
+  function brl(value) {
+    return "R$ " + value.toFixed(2).replace(".", ",");
+  }
+
+  // Formata preço no padrão brasileiro. Aceita:
+  // - price (número): "R$ 6,50" (ou "A partir de R$ ..." com priceFrom).
+  // - sizes (array {label, price}): usa o menor como "A partir de R$ ...".
   function formatPrice(product) {
+    if (Array.isArray(product.sizes) && product.sizes.length) {
+      const min = product.sizes.reduce(function (acc, s) {
+        return s.price < acc ? s.price : acc;
+      }, product.sizes[0].price);
+      return product.sizes.length > 1 ? "A partir de " + brl(min) : brl(min);
+    }
     if (typeof product.price !== "number") return "Sob consulta";
-    const value = product.price.toFixed(2).replace(".", ",");
-    return (product.priceFrom ? "A partir de R$ " : "R$ ") + value;
+    return (product.priceFrom ? "A partir de " : "") + brl(product.price);
+  }
+
+  // Texto com a tabela de tamanhos/preços (ex.: "250g R$ 45,00 · 350g R$ 60,00").
+  function sizesText(product) {
+    if (!Array.isArray(product.sizes) || !product.sizes.length) return "";
+    return product.sizes
+      .map(function (s) {
+        return s.label + " " + brl(s.price);
+      })
+      .join(" · ");
   }
 
   // Monta a mensagem de encomenda com o nome do produto.
@@ -88,6 +109,9 @@
     });
   }
 
+  // Limite de caracteres da descrição antes de truncar com "ver mais".
+  const DESC_LIMIT = 90;
+
   // Cria o card de um produto.
   function productCard(p) {
     const card = el("article", "product-card reveal");
@@ -105,9 +129,7 @@
       '<h3 class="product-card__name">' +
       esc(p.name) +
       "</h3>" +
-      '<p class="product-card__desc">' +
-      esc(p.description || "") +
-      "</p>" +
+      '<p class="product-card__desc"></p>' +
       '<div class="product-card__foot">' +
       '<span class="product-card__price">' +
       price +
@@ -119,6 +141,39 @@
       ' no WhatsApp">Encomendar</a>' +
       "</div>" +
       "</div>";
+
+    // Descrição com limite de caracteres + alternador "ver mais / ver menos".
+    // Quando há tamanhos, a tabela entra no fim da descrição (aparece ao
+    // expandir "ver mais").
+    const descEl = card.querySelector(".product-card__desc");
+    const sizes = sizesText(p);
+    const full = (p.description || "") + (sizes ? " Tamanhos: " + sizes + "." : "");
+    if (full.length > DESC_LIMIT) {
+      // Corta no último espaço antes do limite, sem partir palavras.
+      let cut = full.slice(0, DESC_LIMIT);
+      const sp = cut.lastIndexOf(" ");
+      if (sp > 40) cut = cut.slice(0, sp);
+      const shortText = cut.replace(/[\s.,;:]+$/, "") + "… ";
+      let expanded = false;
+
+      const toggle = el("button", "product-card__toggle");
+      toggle.type = "button";
+
+      function render() {
+        descEl.textContent = expanded ? full + " " : shortText;
+        toggle.textContent = expanded ? "ver menos" : "ver mais";
+        toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        descEl.appendChild(toggle);
+      }
+      toggle.addEventListener("click", function () {
+        expanded = !expanded;
+        render();
+      });
+      render();
+    } else {
+      descEl.textContent = full;
+    }
+
     return card;
   }
 
@@ -133,7 +188,7 @@
 
     const filtersBox = document.getElementById("productFilters");
     const moreBox = document.getElementById("productMore");
-    const STEP = 6; // quantos cards por "página".
+    const STEP = 8; // quantos cards por "página" (destaques mostra 8).
 
     const categories = catalog.activeCategories ? catalog.activeCategories() : [];
     let currentFilter = "destaques";
@@ -201,6 +256,19 @@
     }
 
     draw();
+
+    // Botão de download do cardápio padrão ao lado do "Quero encomendar".
+    const menu = data.MENU_CATALOG;
+    const ctaBox = document.getElementById("produtosCta");
+    if (ctaBox && menu && menu.file) {
+      const dl = el("a", "btn btn--outline");
+      dl.setAttribute("href", menu.file);
+      dl.setAttribute("download", "");
+      dl.setAttribute("target", "_blank");
+      dl.setAttribute("rel", "noopener");
+      dl.innerHTML = DOWNLOAD_ICON + " " + esc(menu.label || "Baixar cardápio");
+      ctaBox.appendChild(dl);
+    }
   }
 
   function renderOrderTypes() {
@@ -223,8 +291,13 @@
    */
   function renderSeasonal() {
     const host = document.getElementById("seasonalSections");
-    const seasons = data.SEASONS || [];
-    if (!host || !catalog.seasonalProducts || !seasons.length) return;
+    if (!host || !catalog.seasonalProducts) return;
+
+    // Só as coleções dentro da janela de datas (abre 1 mês e meio antes).
+    const seasons = catalog.activeSeasons
+      ? catalog.activeSeasons()
+      : (data.SEASONS || []);
+    if (!seasons.length) return;
 
     const navItem = document.getElementById("navSeasonal");
     const navLinks = [];
@@ -274,8 +347,7 @@
         order.setAttribute("href", waLink(season.orderMessage));
         order.setAttribute("target", "_blank");
         order.setAttribute("rel", "noopener");
-        order.textContent =
-          "Encomendar " + (season.id === "natal" ? "para o Natal" : "para a Páscoa");
+        order.textContent = season.orderLabel || ("Encomendar " + season.title);
         cta.appendChild(order);
 
         if (season.pdf) {
@@ -293,7 +365,7 @@
         host.appendChild(section);
 
         // Guarda um link de menu para esta estação ativa.
-        const label = season.id === "natal" ? "Natal" : "Páscoa";
+        const label = season.navLabel || season.title;
         navLinks.push('<a href="#' + season.id + '">' + label + "</a>");
 
         applyReveal(grid.querySelectorAll(".reveal"));
@@ -306,20 +378,368 @@
     }
   }
 
-  function renderGallery() {
-    const grid = document.getElementById("galleryGrid");
-    if (!grid) return;
-    const items = data.GALLERY || [];
-    items.forEach(function (g) {
-      const fig = el("figure", "gallery__item reveal");
-      fig.innerHTML =
+  /**
+   * Banner da tela inicial (hero): passa automaticamente, devagar, pelas
+   * imagens em loop, com transição suave (crossfade). Sem controles — é
+   * um banner ambiente.
+   */
+  function renderHeroBanner() {
+    const host = document.getElementById("heroBanner");
+    if (!host) return;
+    const items = data.HERO_BANNER || [];
+    if (!items.length) {
+      host.hidden = true;
+      return;
+    }
+
+    const slides = items.map(function (it, i) {
+      const slide = el("div", "hero-banner__slide");
+      if (i === 0) slide.classList.add("is-active");
+      slide.innerHTML =
         '<img src="' +
-        esc(g.image) +
+        esc(it.image) +
         '" alt="' +
-        esc(g.alt) +
-        '" width="800" height="800" loading="lazy" />';
-      grid.appendChild(fig);
+        esc(it.alt) +
+        '" ' +
+        (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') +
+        ' draggable="false" />';
+      host.appendChild(slide);
+      return slide;
     });
+
+    if (items.length < 2) return; // uma só imagem: nada para passar.
+
+    let current = 0;
+
+    function show(index) {
+      slides[current].classList.remove("is-active");
+      current = ((index % slides.length) + slides.length) % slides.length;
+      slides[current].classList.add("is-active");
+    }
+
+    // Setas parcialmente transparentes para passar manualmente.
+    const prev = el("button", "hero-banner__arrow hero-banner__arrow--prev");
+    prev.type = "button";
+    prev.setAttribute("aria-label", "Imagem anterior");
+    prev.innerHTML =
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+    const next = el("button", "hero-banner__arrow hero-banner__arrow--next");
+    next.type = "button";
+    next.setAttribute("aria-label", "Próxima imagem");
+    next.innerHTML =
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    host.appendChild(prev);
+    host.appendChild(next);
+
+    let timer = null;
+    function startAuto() {
+      if (reduceMotion) return; // respeita preferência de menos movimento.
+      stopAuto();
+      timer = setInterval(function () {
+        show(current + 1);
+      }, 5000); // devagar: troca a cada 5s.
+    }
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    prev.addEventListener("click", function () {
+      show(current - 1);
+      startAuto(); // reinicia o tempo após interação manual.
+    });
+    next.addEventListener("click", function () {
+      show(current + 1);
+      startAuto();
+    });
+
+    startAuto();
+  }
+
+  /**
+   * Carrossel de bolos de aniversário: um bolo por vez, deslizando para o
+   * lado via transform (translateX) — movimento suave, sem travar. Dá a
+   * volta (loop) ao passar do último. Clicar numa foto abre em tela cheia
+   * (lightbox). Navegação por setas, pontos, arrastar/swipe e teclado.
+   */
+  function renderCakesCarousel() {
+    const host = document.getElementById("cakesCarousel");
+    if (!host) return;
+    const items = data.BIRTHDAY_CAKES || [];
+    if (!items.length) {
+      host.hidden = true;
+      return;
+    }
+
+    // Janela que recorta + trilho que translada.
+    const viewport = el("div", "carousel__viewport");
+    const track = el("div", "carousel__track");
+    items.forEach(function (c, i) {
+      const slide = el("figure", "carousel__slide");
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-roledescription", "slide");
+      slide.setAttribute("aria-label", i + 1 + " de " + items.length);
+      slide.innerHTML =
+        '<img src="' +
+        esc(c.image) +
+        '" alt="' +
+        esc(c.alt) +
+        '" loading="lazy" draggable="false" />';
+      // Clique abre a foto inteira.
+      slide.addEventListener("click", function () {
+        openLightbox(c.image, c.alt);
+      });
+      track.appendChild(slide);
+    });
+    viewport.appendChild(track);
+    host.appendChild(viewport);
+
+    // Setas de navegação.
+    const prev = el("button", "carousel__arrow carousel__arrow--prev");
+    prev.type = "button";
+    prev.setAttribute("aria-label", "Ver bolo anterior");
+    prev.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+    const next = el("button", "carousel__arrow carousel__arrow--next");
+    next.type = "button";
+    next.setAttribute("aria-label", "Ver próximo bolo");
+    next.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    host.appendChild(prev);
+    host.appendChild(next);
+
+    // Container dos pontos (um por página). Reconstruído conforme o nº de
+    // bolos por página muda (3 no desktop, 2 no tablet, 1 no celular).
+    const dots = el("div", "carousel__dots");
+    host.appendChild(dots);
+
+    let current = 0; // índice da página.
+    let dotBtns = [];
+
+    // Quantos bolos cabem por página, a partir da largura real dos slides.
+    function perPage() {
+      const first = track.children[0];
+      if (!first) return 1;
+      const slideW = first.getBoundingClientRect().width;
+      const viewW = viewport.getBoundingClientRect().width;
+      return Math.max(1, Math.round(viewW / slideW));
+    }
+
+    function pageCount() {
+      return Math.ceil(items.length / perPage());
+    }
+
+    function buildDots() {
+      const count = pageCount();
+      dots.innerHTML = "";
+      dotBtns = [];
+      for (let i = 0; i < count; i++) {
+        const d = el("button", "carousel__dot");
+        d.type = "button";
+        d.setAttribute("aria-label", "Ir para a página " + (i + 1));
+        (function (idx) {
+          d.addEventListener("click", function () {
+            goTo(idx);
+          });
+        })(i);
+        dots.appendChild(d);
+        dotBtns.push(d);
+      }
+    }
+
+    function update() {
+      // Alinha pelo primeiro slide da página atual (considera o gap).
+      const firstIndex = current * perPage();
+      const slideEl = track.children[firstIndex];
+      const offset = slideEl ? slideEl.offsetLeft : 0;
+      track.style.transform = "translateX(" + -offset + "px)";
+      dotBtns.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === current);
+      });
+    }
+
+    // Dá a volta: depois da última página volta à primeira, e vice-versa.
+    function goTo(index) {
+      const count = pageCount();
+      current = ((index % count) + count) % count;
+      update();
+    }
+
+    prev.addEventListener("click", function () {
+      goTo(current - 1);
+    });
+    next.addEventListener("click", function () {
+      goTo(current + 1);
+    });
+
+    // Arrastar / swipe no toque e no mouse.
+    let startX = 0;
+    let dragging = false;
+    function onStart(x) {
+      startX = x;
+      dragging = true;
+    }
+    function onEnd(x) {
+      if (!dragging) return;
+      dragging = false;
+      const dx = x - startX;
+      if (Math.abs(dx) > 40) {
+        goTo(current + (dx < 0 ? 1 : -1));
+      }
+    }
+    viewport.addEventListener("touchstart", function (e) {
+      onStart(e.touches[0].clientX);
+    }, { passive: true });
+    viewport.addEventListener("touchend", function (e) {
+      onEnd(e.changedTouches[0].clientX);
+    });
+    viewport.addEventListener("mousedown", function (e) {
+      onStart(e.clientX);
+    });
+    window.addEventListener("mouseup", function (e) {
+      onEnd(e.clientX);
+    });
+
+    // Teclado quando o carrossel está focado.
+    host.setAttribute("tabindex", "0");
+    host.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    // Recalcula páginas e deslocamento quando a largura muda (muda o nº por
+    // página: 3/2/1).
+    let resizeRaf = 0;
+    window.addEventListener("resize", function () {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = 0;
+        const count = pageCount();
+        if (current > count - 1) current = count - 1;
+        buildDots();
+        update();
+      });
+    });
+
+    buildDots();
+    update();
+  }
+
+  /* -----------------------------------------------------------------------
+     Lightbox: abre uma imagem em tela cheia. Criado uma vez e reutilizado.
+     ----------------------------------------------------------------------- */
+  let lightboxEl = null;
+  let lightboxImg = null;
+
+  const LIGHTBOX_ZOOM_MIN = 1;
+  const LIGHTBOX_ZOOM_MAX = 4;
+  const LIGHTBOX_ZOOM_STEP = 0.5;
+  let lightboxZoom = 1;
+
+  function ensureLightbox() {
+    if (lightboxEl) return;
+    lightboxEl = el("div", "lightbox");
+    lightboxEl.setAttribute("role", "dialog");
+    lightboxEl.setAttribute("aria-modal", "true");
+    lightboxEl.setAttribute("aria-label", "Foto ampliada");
+    lightboxEl.hidden = true;
+
+    const close = el("button", "lightbox__close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Fechar");
+    close.innerHTML = "&times;";
+
+    // Área rolável que contém a imagem (permite ver a foto ampliada).
+    const stage = el("div", "lightbox__stage");
+    lightboxImg = el("img", "lightbox__img");
+    lightboxImg.setAttribute("alt", "");
+    stage.appendChild(lightboxImg);
+
+    // Controle de zoom: − / nível / +.
+    const zoom = el("div", "lightbox__zoom");
+    const zoomOut = el("button", "lightbox__zoombtn");
+    zoomOut.type = "button";
+    zoomOut.setAttribute("aria-label", "Diminuir zoom");
+    zoomOut.textContent = "−";
+    const zoomLabel = el("span", "lightbox__zoomlevel");
+    const zoomIn = el("button", "lightbox__zoombtn");
+    zoomIn.type = "button";
+    zoomIn.setAttribute("aria-label", "Aumentar zoom");
+    zoomIn.textContent = "+";
+    zoom.appendChild(zoomOut);
+    zoom.appendChild(zoomLabel);
+    zoom.appendChild(zoomIn);
+
+    lightboxEl.appendChild(close);
+    lightboxEl.appendChild(stage);
+    lightboxEl.appendChild(zoom);
+    document.body.appendChild(lightboxEl);
+
+    function applyZoom() {
+      lightboxImg.style.transform = "scale(" + lightboxZoom + ")";
+      zoomLabel.textContent = Math.round(lightboxZoom * 100) + "%";
+      zoomOut.disabled = lightboxZoom <= LIGHTBOX_ZOOM_MIN;
+      zoomIn.disabled = lightboxZoom >= LIGHTBOX_ZOOM_MAX;
+      stage.classList.toggle("is-zoomed", lightboxZoom > 1);
+    }
+    lightboxEl._applyZoom = applyZoom;
+
+    function setZoom(z) {
+      lightboxZoom = Math.min(LIGHTBOX_ZOOM_MAX, Math.max(LIGHTBOX_ZOOM_MIN, z));
+      applyZoom();
+    }
+    zoomOut.addEventListener("click", function () {
+      setZoom(lightboxZoom - LIGHTBOX_ZOOM_STEP);
+    });
+    zoomIn.addEventListener("click", function () {
+      setZoom(lightboxZoom + LIGHTBOX_ZOOM_STEP);
+    });
+    // Clique na imagem alterna entre tamanho normal e ampliado.
+    lightboxImg.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setZoom(lightboxZoom > 1 ? LIGHTBOX_ZOOM_MIN : 2);
+    });
+    // Zoom pela roda do mouse.
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      setZoom(lightboxZoom + (e.deltaY < 0 ? LIGHTBOX_ZOOM_STEP : -LIGHTBOX_ZOOM_STEP));
+    }, { passive: false });
+
+    function hide() {
+      lightboxEl.hidden = true;
+      lightboxEl.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+    close.addEventListener("click", hide);
+    lightboxEl.addEventListener("click", function (e) {
+      if (e.target === lightboxEl || e.target === stage) hide();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (lightboxEl.hidden) return;
+      if (e.key === "Escape") hide();
+      else if (e.key === "+" || e.key === "=") setZoom(lightboxZoom + LIGHTBOX_ZOOM_STEP);
+      else if (e.key === "-") setZoom(lightboxZoom - LIGHTBOX_ZOOM_STEP);
+    });
+  }
+
+  function openLightbox(src, alt) {
+    ensureLightbox();
+    lightboxImg.setAttribute("src", src);
+    lightboxImg.setAttribute("alt", alt || "");
+    lightboxZoom = 1;
+    if (lightboxEl._applyZoom) lightboxEl._applyZoom();
+    lightboxEl.hidden = false;
+    // Força reflow para a transição de abertura.
+    void lightboxEl.offsetWidth;
+    lightboxEl.classList.add("is-open");
+    document.body.style.overflow = "hidden";
   }
 
   /* -----------------------------------------------------------------------
@@ -385,7 +805,9 @@
             }
           });
         },
-        { threshold: 0.15 }
+        // Dispara um pouco antes do elemento entrar por completo, para um
+        // efeito fluido conforme a pessoa rola.
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
       );
     }
     nodes.forEach(function (n) {
@@ -393,7 +815,43 @@
     });
   }
 
+  // Aplica um atraso escalonado (stagger) a itens irmãos, para entrarem em
+  // sequência em vez de todos de uma vez.
+  function staggerReveal(nodes, step) {
+    if (reduceMotion) return;
+    Array.prototype.forEach.call(nodes, function (n, i) {
+      n.style.setProperty("--reveal-delay", i * (step || 70) + "ms");
+    });
+  }
+
   function initScrollReveal() {
+    // Marca blocos estruturais para animarem ao rolar (além dos que já têm
+    // a classe .reveal, como cards e itens de lista).
+    const autoSelectors = [
+      ".section__head",
+      ".hero__content",
+      ".hero__media",
+      ".encomendas__content",
+      ".encomendas__media",
+      ".historia__media",
+      ".historia__content",
+      ".contato__content",
+      ".contato__map",
+      ".produtos__cta",
+      ".product-filters",
+      ".carousel",
+    ];
+    document.querySelectorAll(autoSelectors.join(",")).forEach(function (n) {
+      n.classList.add("reveal");
+    });
+
+    // Stagger nos grupos de itens já renderizados.
+    staggerReveal(document.querySelectorAll("#productGrid .product-card"), 70);
+    staggerReveal(document.querySelectorAll("#featuresList .feature"), 90);
+    document.querySelectorAll(".section--seasonal .product-grid").forEach(function (g) {
+      staggerReveal(g.querySelectorAll(".product-card"), 70);
+    });
+
     applyReveal(document.querySelectorAll(".reveal"));
   }
 
@@ -554,11 +1012,12 @@
      Inicialização
      ----------------------------------------------------------------------- */
   function init() {
+    renderHeroBanner();
     renderFeatures();
     renderProducts();
     renderSeasonal();
     renderOrderTypes();
-    renderGallery();
+    renderCakesCarousel();
     renderContactInfo();
     initMobileMenu();
     initContactLinks();

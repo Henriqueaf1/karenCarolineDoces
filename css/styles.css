@@ -499,6 +499,64 @@ button {
   border-radius: var(--radius-lg);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
 }
+
+/* Banner inicial (carrossel automático com crossfade). */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  background-color: var(--color-cream);
+}
+.hero-banner__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+.hero-banner__slide.is-active {
+  opacity: 1;
+}
+.hero-banner__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+/* Setas parcialmente transparentes sobre o banner. */
+.hero-banner__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(20, 13, 9, 0.35);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 200ms ease, background-color 200ms ease;
+}
+.hero-banner__arrow:hover,
+.hero-banner__arrow:focus-visible {
+  opacity: 1;
+  background-color: rgba(20, 13, 9, 0.6);
+}
+.hero-banner__arrow--prev {
+  left: 0.75rem;
+}
+.hero-banner__arrow--next {
+  right: 0.75rem;
+}
 /* Selo "sabor em destaque" sobre a imagem. */
 .hero__badge {
   position: absolute;
@@ -656,13 +714,28 @@ button {
   box-shadow: var(--shadow-md);
 }
 .product-card__media {
-  aspect-ratio: 1 / 1;
+  /* Altura fixa (não aspect-ratio): assim a caixa da foto é idêntica em
+     todos os cards, mesmo quando a grade iguala a altura dos cards e o
+     texto embaixo varia de tamanho. Caixa mais alta para mostrar melhor
+     o produto, cortando menos. */
+  height: 320px;
+  flex-shrink: 0;
   background-color: var(--color-cream);
+  overflow: hidden;
 }
 .product-card__media img {
+  display: block;
   width: 100%;
   height: 100%;
+  /* Todas as fotos ocupam exatamente a mesma caixa; o excesso é cortado.
+     object-position: bottom mantém a parte de baixo e corta a de cima. */
   object-fit: cover;
+  object-position: center bottom;
+}
+@media (max-width: 560px) {
+  .product-card__media {
+    height: 280px;
+  }
 }
 .product-card__body {
   padding: var(--space-sm) var(--space-sm) var(--space-md);
@@ -679,6 +752,23 @@ button {
   font-size: var(--fs-300);
   opacity: 0.78;
   flex: 1;
+}
+.product-card__toggle {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-caramel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.product-card__toggle:hover,
+.product-card__toggle:focus-visible {
+  text-decoration: underline;
+}
+.section--seasonal .product-card__toggle {
+  color: var(--color-caramel);
 }
 .product-card__foot {
   display: flex;
@@ -743,21 +833,27 @@ button {
   color: var(--color-gold);
   letter-spacing: 0.18em;
 }
-/* Cards: fundo claro para destacar as fotos, com borda dourada. */
+/* Cards: fundo claro para destacar as fotos, com borda dourada.
+   O texto do card volta ao escuro (a seção toda é clara/branca). */
 .section--seasonal .product-card {
   background-color: var(--color-offwhite);
   border: 1px solid rgba(198, 163, 106, 0.5);
+  color: var(--color-text, #241713);
 }
 .section--seasonal .product-card__name {
   color: var(--color-chocolate);
 }
+.section--seasonal .product-card__desc {
+  color: var(--color-chocolate);
+  opacity: 0.78;
+}
+.section--seasonal .product-card__price {
+  color: var(--color-caramel);
+}
 
-/* Natal — acento verde natalino + dourado. */
+/* Natal — fundo verde natalino sólido (mais elegante). */
 .section--natal {
-  background:
-    radial-gradient(circle at 15% 0%, rgba(123, 92, 58, 0.35), transparent 55%),
-    radial-gradient(circle at 85% 100%, rgba(90, 110, 70, 0.28), transparent 55%),
-    var(--color-chocolate);
+  background-color: #1f3d2b;
 }
 
 /* Páscoa — acento mais quente/caramelo, suave. */
@@ -766,6 +862,16 @@ button {
     radial-gradient(circle at 18% 0%, rgba(183, 123, 75, 0.4), transparent 55%),
     radial-gradient(circle at 82% 100%, rgba(198, 163, 106, 0.3), transparent 55%),
     var(--color-brown);
+}
+
+/* Dia dos Namorados — vinho/romântico. */
+.section--namorados {
+  background-color: #5a1f2b;
+}
+
+/* Dia das Mães — rosa suave sobre o marrom da marca. */
+.section--maes {
+  background-color: #7a3b52;
 }
 
 /* --------------------------------------------------------------------------
@@ -816,27 +922,219 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   11. Galeria
+   11. Bolos de aniversário (carrossel)
+   Banner que desliza para o lado: scroll horizontal com snap + setas e dots.
    -------------------------------------------------------------------------- */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+.carousel {
+  position: relative;
+  border-radius: var(--radius-lg);
 }
-.gallery__item {
-  aspect-ratio: 1 / 1;
+.carousel__viewport {
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background-color: var(--color-cream);
+  border-radius: var(--radius-lg);
 }
-.gallery__item img {
+.carousel__track {
+  display: flex;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.carousel__slide {
+  /* 3 bolos por página (desktop). Cada slide ocupa ~1/3 da janela,
+     descontando os espaços entre eles. */
+  flex: 0 0 calc((100% - 2 * clamp(0.5rem, 1.5vw, 1rem)) / 3);
+  /* Mantém o tamanho (altura) atual das imagens. */
+  height: clamp(320px, 62vh, 640px);
+  overflow: hidden;
+  background-color: var(--color-cream);
+  cursor: zoom-in;
+}
+.carousel__slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  user-select: none;
+  background-color: var(--color-cream);
 }
-.gallery__item:hover img {
-  transform: scale(1.05);
+/* Tablet: 2 por página. */
+@media (max-width: 900px) {
+  .carousel__slide {
+    flex-basis: calc((100% - clamp(0.5rem, 1.5vw, 1rem)) / 2);
+  }
+}
+/* Celular: 1 por página. */
+@media (max-width: 600px) {
+  .carousel__slide {
+    flex-basis: 100%;
+  }
+}
+
+/* Setas de navegação. */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-chocolate);
+  color: var(--color-text-light, #fff);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0.92;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.carousel__arrow:hover {
+  opacity: 1;
+}
+.carousel__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+.carousel__arrow--prev {
+  left: 0.5rem;
+}
+.carousel__arrow--next {
+  right: 0.5rem;
+}
+
+/* Pontos indicadores. */
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+}
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(36, 23, 19, 0.25);
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.carousel__dot.is-active {
+  background-color: var(--color-caramel, var(--color-chocolate));
+  transform: scale(1.25);
+}
+@media (max-width: 520px) {
+  .carousel__arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Lightbox: foto em tela cheia ao clicar, com controle de zoom. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(20, 12, 9, 0.92);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.lightbox.is-open {
+  opacity: 1;
+}
+.lightbox[hidden] {
+  display: none;
+}
+/* Área que recorta/rola a imagem. A foto abre inteira (fit) e só cresce
+   quando o usuário aumenta o zoom. */
+.lightbox__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.lightbox__stage.is-zoomed {
+  cursor: zoom-out;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100vh - 2 * clamp(1rem, 4vw, 3rem));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 200ms ease;
+  cursor: zoom-in;
+}
+.lightbox__close {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.lightbox__close:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+/* Barra de controle de zoom. */
+.lightbox__zoom {
+  position: absolute;
+  bottom: clamp(0.75rem, 3vw, 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+.lightbox__zoombtn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+.lightbox__zoombtn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.34);
+}
+.lightbox__zoombtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lightbox__zoomlevel {
+  min-width: 3.5ch;
+  text-align: center;
+  color: #fff;
+  font-size: var(--fs-300);
+  font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------
@@ -971,8 +1269,11 @@ button {
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
@@ -982,6 +1283,7 @@ button {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 }
 

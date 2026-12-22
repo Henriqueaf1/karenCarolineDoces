@@ -61,6 +61,7 @@ const PRODUCTS = [
     image: "assets/images/products/palha-ninho.jpg",
     category: "palhas",
     isActive: true,
+    featured: true,
     order: 2,
   },
   {
@@ -82,7 +83,7 @@ const PRODUCTS = [
     description:
       "Trufas recheadas e cobertas com chocolate. Sabores: brigadeiro, ninho com Nutella e prestígio.",
     price: 5.0,
-    image: "assets/images/products/trufas.jpg",
+    image: "assets/images/products/trufas 2.jpg",
     category: "trufas",
     isActive: true,
     featured: true,
@@ -148,6 +149,7 @@ const PRODUCTS = [
     image: "assets/images/products/bombom-coracao.jpg",
     category: "especiais",
     isActive: true,
+    featured: true,
     order: 2,
   },
   {
@@ -178,7 +180,6 @@ const PRODUCTS = [
     image: "assets/images/products/doces-finos.jpg",
     category: "especiais",
     isActive: true,
-    featured: true,
     order: 5,
   },
   {
@@ -281,7 +282,7 @@ const PRODUCTS = [
     description:
       "Uvas frescas em creme de brigadeiro gourmet branco, finalizadas com ganache de chocolate blend (1L).",
     price: 85.9,
-    image: "assets/images/seasonal/natal-bombom-morango.jpg",
+    image: "assets/images/products/bombom aberto uva.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -346,7 +347,7 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro 33% cacau, ao leite, ninho com Nutella, doce de leite, maracujá com Nutella e dois amores. Preço por unidade — promocional a partir de 30 un.",
     price: 15.0,
-    image: "assets/images/seasonal/natal-bombom-morango.jpg",
+    image: "assets/images/seasonal/natal-bombom-lembrancinha.jpg",
     category: "natal",
     isSeasonal: true,
     season: "natal",
@@ -358,11 +359,16 @@ const PRODUCTS = [
      ATIVADA TEMPORARIAMENTE para pré-visualização (fora de época real).
      Para ocultar, marque estes itens como isActive: false. */
   {
-    id: "pascoa-ovo-colher",
-    name: "Ovo de colher",
+    id: "pascoa-ovo-tradicional",
+    name: "Ovo tradicional",
     description:
-      "Casca de chocolate recheada com creme no sabor escolhido. Cremoso e para comer de colher.",
-    image: "assets/images/seasonal/pascoa-ovo-colher.jpg",
+      "Ovo de chocolate ao leite, embalado com laço. Clássico para presentear.",
+    sizes: [
+      { label: "250g", price: 35.0 },
+      { label: "350g", price: 50.0 },
+      { label: "500g", price: 70.0 },
+    ],
+    image: "assets/images/seasonal/Ovo tradicional.jpg",
     category: "pascoa",
     isSeasonal: true,
     season: "pascoa",
@@ -371,11 +377,18 @@ const PRODUCTS = [
     order: 1,
   },
   {
-    id: "pascoa-ovo-tradicional",
-    name: "Ovo de Páscoa tradicional",
+    id: "pascoa-ovo-colher",
+    name: "Ovo de colher",
     description:
-      "Ovo de chocolate ao leite, embalado com laço. Opção com brinde para presentear as crianças.",
-    image: "assets/images/seasonal/pascoa-ovo-tradicional.jpg",
+      "Casca de chocolate recheada com creme no sabor escolhido. Cremoso e para comer de colher.",
+    sizes: [
+      { label: "250g", price: 55.0 },
+      { label: "350g", price: 70.0 },
+      { label: "500g", price: 95.0 },
+      { label: "700g", price: 115.0 },
+      { label: "1kg", price: 145.0 },
+    ],
+    image: "assets/images/seasonal/Ovo de páscoa de colher.jpg",
     category: "pascoa",
     isSeasonal: true,
     season: "pascoa",
@@ -384,16 +397,68 @@ const PRODUCTS = [
     order: 2,
   },
   {
-    id: "pascoa-ovo-gourmet",
-    name: "Ovo gourmet",
+    id: "pascoa-ovo-trufas",
+    name: "Ovo com trufas",
     description:
-      "Ovo artesanal com acabamento especial e recheios gourmet. Detalhes e sabores combinados pelo WhatsApp.",
-    image: "assets/images/seasonal/pascoa-ovo-gourmet.jpg",
+      "Ovo de chocolate acompanhado de trufas artesanais. Para quem quer um presente mais completo.",
+    sizes: [
+      { label: "250g", price: 45.0 },
+      { label: "350g", price: 60.0 },
+      { label: "500g", price: 85.0 },
+      { label: "700g", price: 105.0 },
+      { label: "1kg", price: 120.0 },
+    ],
+    image: "assets/images/seasonal/ovo de páscoa com trufas.jpg",
     category: "pascoa",
     isSeasonal: true,
     season: "pascoa",
     isActive: true,
     order: 3,
+  },
+  {
+    id: "pascoa-ovo-coracao",
+    name: "Ovo de coração",
+    description:
+      "Ovo em formato de coração, uma opção carinhosa e diferente para presentear.",
+    sizes: [
+      { label: "250g", price: 55.0 },
+      { label: "350g", price: 70.0 },
+      { label: "500g", price: 95.0 },
+      { label: "700g", price: 115.0 },
+      { label: "1kg", price: 145.0 },
+    ],
+    image: "assets/images/seasonal/Ovo de páscoa de coração.jpg",
+    category: "pascoa",
+    isSeasonal: true,
+    season: "pascoa",
+    isActive: true,
+    order: 4,
+  },
+  {
+    id: "pascoa-ovo-fatias",
+    name: "Ovo em fatias",
+    description:
+      "Ovo de Páscoa servido em fatias, prático para compartilhar.",
+    price: 130.0,
+    image: "assets/images/seasonal/Ovo de páscoa em fátias.jpg",
+    category: "pascoa",
+    isSeasonal: true,
+    season: "pascoa",
+    isActive: true,
+    order: 5,
+  },
+  {
+    id: "pascoa-ovo-hotwheels",
+    name: "Ovo Hot Wheels",
+    description:
+      "Ovo temático Hot Wheels, perfeito para a criançada. Acompanha brinde.",
+    price: 85.0,
+    image: "assets/images/seasonal/Ovo de páscoa hot Wheels.jpg",
+    category: "pascoa",
+    isSeasonal: true,
+    season: "pascoa",
+    isActive: true,
+    order: 6,
   },
 ];
 
@@ -431,7 +496,7 @@ const ORDER_TYPES = [
 ];
 
 const GALLERY = [
-  { image: "assets/images/gallery/g1.jpg", alt: "Trufas artesanais da Karen Caroline" },
+  { image: "assets/images/products/trufas 2.jpg", alt: "Trufas artesanais da Karen Caroline" },
   { image: "assets/images/gallery/g2.jpg", alt: "Bandeja de doces finos para festa" },
   { image: "assets/images/gallery/g3.jpg", alt: "Bombons de coração de chocolate" },
   { image: "assets/images/gallery/g4.jpg", alt: "Sobremesa decorada com chantilly" },
@@ -441,13 +506,112 @@ const GALLERY = [
   { image: "assets/images/gallery/g8.jpg", alt: "Bolos de pote em camadas" },
 ];
 
+/* ---------------------------- Banner inicial -----------------------------
+   Imagens do carrossel da tela inicial (hero). Passam automaticamente,
+   devagar, em loop. Pasta: assets/images/bannerInit/. */
+const HERO_BANNER = [
+  { image: "assets/images/bannerInit/1.1.jpg", alt: "Doces artesanais da Karen Caroline" },
+  { image: "assets/images/bannerInit/1.2.jpg", alt: "Seleção de doces da Karen Caroline" },
+  { image: "assets/images/bannerInit/1.3.png", alt: "Doces finos da Karen Caroline" },
+];
+
+/* -------------------------- Bolos de aniversário -------------------------
+   Fotos reais de bolos de aniversário, exibidas num carrossel (banner que
+   desliza para o lado). Pasta: assets/images/birthday cakes/. */
+const BIRTHDAY_CAKES = [
+  { image: "assets/images/birthday cakes/bolo-01.jpg", alt: "Bolo de aniversário artesanal da Karen Caroline" },
+  { image: "assets/images/birthday cakes/bolo-02.png", alt: "Bolo de aniversário decorado" },
+  { image: "assets/images/birthday cakes/bolo-03.jpg", alt: "Bolo de aniversário artesanal" },
+  { image: "assets/images/birthday cakes/bolo-04.jpg", alt: "Bolo de aniversário personalizado" },
+  { image: "assets/images/birthday cakes/bolo-05.jpg", alt: "Bolo de aniversário recheado" },
+  { image: "assets/images/birthday cakes/bolo-06.jpg", alt: "Bolo de aniversário decorado à mão" },
+  { image: "assets/images/birthday cakes/bolo-07.jpg", alt: "Bolo de aniversário feito sob encomenda" },
+];
+
+/* ----------------------- Janela de datas (sazonais) -----------------------
+   Cada coleção fica visível a partir de 1 mês e meio (45 dias) antes da data
+   comemorativa, e some no dia seguinte à data. A data de cada coleção é
+   calculada por ano:
+   - Natal: 25 de dezembro (fixo).
+   - Dia dos Namorados: 12 de junho (fixo, Brasil).
+   - Páscoa: domingo de Páscoa (móvel — algoritmo de Meeus/Gauss).
+   - Dia das Mães: 2º domingo de maio (móvel).
+   A antecedência é configurável por coleção via "leadDays". */
+const SEASON_DEFAULT_LEAD_DAYS = 45; // 1 mês e meio.
+
+// Domingo de Páscoa (algoritmo "Anonymous Gregorian"/Meeus) para um ano.
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31); // 3 = março, 4 = abril
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+// Nº-ésimo (nth) dia-da-semana de um mês. weekday: 0 = domingo.
+function nthWeekdayOfMonth(year, month, weekday, nth) {
+  const first = new Date(year, month, 1);
+  const offset = (weekday - first.getDay() + 7) % 7;
+  return new Date(year, month, 1 + offset + (nth - 1) * 7);
+}
+
+// Data comemorativa de uma coleção para um dado ano.
+function seasonDateFor(seasonId, year) {
+  switch (seasonId) {
+    case "natal":
+      return new Date(year, 11, 25); // 25/dez
+    case "namorados":
+      return new Date(year, 5, 12); // 12/jun
+    case "pascoa":
+      return easterSunday(year);
+    case "maes":
+      return nthWeekdayOfMonth(year, 4, 0, 2); // 2º domingo de maio
+    default:
+      return null;
+  }
+}
+
+// A coleção está dentro da janela (abre leadDays antes, some 1 dia depois)?
+function isSeasonInWindow(season, now) {
+  // forceShow: exibe a coleção fora de época (uso temporário, para prévia).
+  if (season.forceShow) return true;
+  now = now || new Date();
+  const leadDays = season.leadDays || SEASON_DEFAULT_LEAD_DAYS;
+  const DAY = 24 * 60 * 60 * 1000;
+  // Verifica o ano atual e o próximo (para datas no começo do ano, ex.: Páscoa
+  // em março/abril, cuja janela abre ainda no ano anterior).
+  for (let y = now.getFullYear(); y <= now.getFullYear() + 1; y++) {
+    const date = seasonDateFor(season.id, y);
+    if (!date) continue;
+    const open = new Date(date.getTime() - leadDays * DAY);
+    const close = new Date(date.getTime() + 1 * DAY); // some no dia seguinte.
+    if (now >= open && now <= close) return true;
+  }
+  return false;
+}
+
 /* ----------------------- Coleções sazonais (config) ----------------------
    Cada estação define rótulo, texto, PDF do catálogo e mensagem de
-   WhatsApp. A seção só aparece quando há produtos ativos daquela estação.
-   Ordem define a prioridade quando mais de uma estiver ativa. */
+   WhatsApp. A seção só aparece dentro da janela de datas (ver acima) E
+   quando há produtos ativos daquela estação. Ordem define a prioridade
+   quando mais de uma estiver ativa.
+   Namorados e Mães ainda não têm catálogo (pdf) nem produtos — ficam no
+   código, prontos para quando houver. */
 const SEASONS = [
   {
     id: "natal",
+    navLabel: "Natal",
+    orderLabel: "Encomendar para o Natal",
     eyebrow: "✦ Coleção de Natal ✦",
     title: "Cardápio de Natal",
     lead:
@@ -459,6 +623,8 @@ const SEASONS = [
   },
   {
     id: "pascoa",
+    navLabel: "Páscoa",
+    orderLabel: "Encomendar para a Páscoa",
     eyebrow: "✦ Coleção de Páscoa ✦",
     title: "Cardápio de Páscoa",
     lead:
@@ -468,7 +634,42 @@ const SEASONS = [
       "Olá! Gostaria de fazer uma encomenda do cardápio de Páscoa da Karen Caroline Doces.",
     order: 2,
   },
+  {
+    id: "namorados",
+    navLabel: "Namorados",
+    orderLabel: "Encomendar para o Dia dos Namorados",
+    eyebrow: "✦ Dia dos Namorados ✦",
+    title: "Cardápio de Dia dos Namorados",
+    lead:
+      "Presenteie com doçura no Dia dos Namorados. Faça sua encomenda pelo WhatsApp.",
+    pdf: null, // sem catálogo ainda.
+    orderMessage:
+      "Olá! Gostaria de fazer uma encomenda do cardápio de Dia dos Namorados da Karen Caroline Doces.",
+    order: 3,
+  },
+  {
+    id: "maes",
+    navLabel: "Dia das Mães",
+    orderLabel: "Encomendar para o Dia das Mães",
+    eyebrow: "✦ Dia das Mães ✦",
+    title: "Cardápio de Dia das Mães",
+    lead:
+      "Doces especiais para o Dia das Mães. Faça sua encomenda pelo WhatsApp.",
+    pdf: null, // sem catálogo ainda.
+    orderMessage:
+      "Olá! Gostaria de fazer uma encomenda do cardápio de Dia das Mães da Karen Caroline Doces.",
+    order: 4,
+  },
 ];
+
+// Coleções sazonais que estão dentro da janela de datas agora.
+function activeSeasons(now) {
+  return SEASONS.filter(function (s) {
+    return isSeasonInWindow(s, now);
+  }).sort(function (a, b) {
+    return (a.order || 0) - (b.order || 0);
+  });
+}
 
 /* ------------------------------ Seletores -------------------------------- */
 function activeProducts() {
@@ -519,6 +720,14 @@ function activeCategories() {
 }
 
 // Exposição global (sem módulos/bundler).
+/* ------------------------- Cardápio padrão (download) ---------------------
+   Catálogo de doces do dia a dia (trufas, palhas, bolos, etc.). Usado no
+   botão "Baixar cardápio" da seção de produtos. */
+const MENU_CATALOG = {
+  file: "assets/catalogs/Cardápio 2026.jpg",
+  label: "Baixar cardápio",
+};
+
 window.KCD = window.KCD || {};
 window.KCD.data = {
   CATEGORIES: CATEGORIES,
@@ -526,7 +735,10 @@ window.KCD.data = {
   FEATURES: FEATURES,
   ORDER_TYPES: ORDER_TYPES,
   GALLERY: GALLERY,
+  HERO_BANNER: HERO_BANNER,
+  BIRTHDAY_CAKES: BIRTHDAY_CAKES,
   SEASONS: SEASONS,
+  MENU_CATALOG: MENU_CATALOG,
 };
 window.KCD.catalog = {
   activeProducts: activeProducts,
@@ -535,4 +747,7 @@ window.KCD.catalog = {
   productsByCategory: productsByCategory,
   seasonalProducts: seasonalProducts,
   activeCategories: activeCategories,
+  activeSeasons: activeSeasons,
+  isSeasonInWindow: isSeasonInWindow,
+  seasonDateFor: seasonDateFor,
 };
