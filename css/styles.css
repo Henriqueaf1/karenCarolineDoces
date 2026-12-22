@@ -1362,11 +1362,19 @@ button {
     padding: var(--space-sm) var(--container-pad) var(--space-md);
     border-bottom: 1px solid rgba(198, 163, 106, 0.2);
     box-shadow: var(--shadow-md);
-    transform: translateY(-120%);
-    transition: transform var(--transition-base);
+    /* Fechado: totalmente oculto (sem faixa/borda vazando abaixo do header). */
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--transition-base),
+      opacity var(--transition-base), visibility var(--transition-base);
   }
   .nav__menu.is-open {
     transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
   .nav__menu li {
     width: 100%;
