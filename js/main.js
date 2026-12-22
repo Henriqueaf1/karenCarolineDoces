@@ -78,8 +78,14 @@
       .join(" · ");
   }
 
-  // Monta a mensagem de encomenda com o nome do produto.
-  function orderMessage(name) {
+  // Mensagem de encomenda do produto. Usa a mensagem personalizada
+  // (p.waMessage) quando definida em products.js; senão, monta uma padrão
+  // com o nome do produto.
+  function orderMessage(product) {
+    if (product && typeof product.waMessage === "string" && product.waMessage) {
+      return product.waMessage;
+    }
+    const name = product && product.name ? product.name : "";
     return "Olá! Gostaria de saber mais sobre o produto " + name + ".";
   }
 
@@ -116,7 +122,7 @@
   function productCard(p) {
     const card = el("article", "product-card reveal");
     const price = formatPrice(p);
-    const orderUrl = waLink(orderMessage(p.name));
+    const orderUrl = waLink(orderMessage(p));
     card.innerHTML =
       '<div class="product-card__media">' +
       '<img src="' +

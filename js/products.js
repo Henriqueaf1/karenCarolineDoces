@@ -26,6 +26,9 @@
  * @property {boolean} [isSeasonal]   Produto sazonal.
  * @property {string}  [season]       "natal" | "pascoa".
  * @property {boolean} [featured]     Destaque na home.
+ * @property {string}  [waMessage]    Mensagem personalizada do WhatsApp ao
+ *                                    clicar em "Encomendar". Se ausente, usa
+ *                                    uma mensagem padrão com o nome.
  */
 
 /* ------------------------------- Categorias ------------------------------ */
@@ -47,6 +50,8 @@ const PRODUCTS = [
     name: "Palha italiana tradicional",
     description: "A clássica, com chocolate e biscoito. Macia na medida certa.",
     price: 6.5,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Palha italiana tradicional. 🍫",
     image: "assets/images/products/palha-tradicional.jpg",
     category: "palhas",
     isActive: true,
@@ -58,6 +63,8 @@ const PRODUCTS = [
     name: "Palha italiana de ninho",
     description: "Versão delicada com leite Ninho, bem cremosa.",
     price: 6.5,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Palha italiana de ninho. 🥛",
     image: "assets/images/products/palha-ninho.jpg",
     category: "palhas",
     isActive: true,
@@ -69,6 +76,8 @@ const PRODUCTS = [
     name: "Palha italiana chocolatudo",
     description: "Para quem ama chocolate: intensa e irresistível.",
     price: 9.5,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Palha italiana chocolatudo. 🍫",
     image: "assets/images/products/palha-chocolatudo.jpg",
     category: "palhas",
     isActive: true,
@@ -83,6 +92,8 @@ const PRODUCTS = [
     description:
       "Trufas recheadas e cobertas com chocolate. Sabores: brigadeiro, ninho com Nutella e prestígio.",
     price: 5.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar as Trufas artesanais. Quais sabores estão disponíveis? 🍬",
     image: "assets/images/products/trufas 2.jpg",
     category: "trufas",
     isActive: true,
@@ -97,6 +108,8 @@ const PRODUCTS = [
     description:
       "Alfajores artesanais. Sabores: doce de leite, brigadeiro e ninho com Nutella.",
     price: 10.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar os Alfajores artesanais. Quais sabores estão disponíveis?",
     image: "assets/images/products/alfajores.jpg",
     category: "alfajores",
     isActive: true,
@@ -110,6 +123,8 @@ const PRODUCTS = [
     name: "Bolo de pote",
     description: "Camadas de bolo, creme e recheio num pote prático e generoso.",
     price: 15.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Bolo de pote. Quais sabores tem?",
     image: "assets/images/products/bolo-pote.jpg",
     category: "bolos",
     isActive: true,
@@ -122,6 +137,8 @@ const PRODUCTS = [
     description: "Sobremesa em camadas no copo, cremosa e cheia de sabor.",
     price: 15.0,
     priceFrom: true,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Copo da felicidade. 🥤",
     image: "assets/images/products/sobremesa.jpg",
     category: "bolos",
     isActive: true,
@@ -135,6 +152,8 @@ const PRODUCTS = [
     description: "Brownie denso e úmido, com aquele topo craquelado.",
     price: 8.0,
     priceFrom: true,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar os Brownies. 🍫",
     image: "assets/images/products/brownies.jpg",
     category: "especiais",
     isActive: true,
@@ -146,6 +165,8 @@ const PRODUCTS = [
     name: "Bombom de coração",
     description: "Bombom em formato de coração, perfeito para presentear.",
     price: 9.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Bombom de coração. ❤️",
     image: "assets/images/products/bombom-coracao.jpg",
     category: "especiais",
     isActive: true,
@@ -157,6 +178,8 @@ const PRODUCTS = [
     name: "Mousse de maracujá",
     description: "Mousse leve e refrescante de maracujá.",
     price: 12.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Mousse de maracujá.",
     image: "assets/images/products/sobremesa.jpg",
     category: "especiais",
     isActive: true,
@@ -167,6 +190,8 @@ const PRODUCTS = [
     name: "Bombom aberto de morango",
     description: "Casquinha de chocolate com recheio cremoso e morango.",
     // Sem preço confirmado no briefing — não inventar.
+    waMessage:
+      "Olá! Vim pelo site e gostaria de saber mais sobre o Bombom aberto de morango. 🍓",
     image: "assets/images/products/bombom-aberto.jpg",
     category: "especiais",
     isActive: true,
@@ -177,6 +202,8 @@ const PRODUCTS = [
     name: "Doces finos para festa",
     description:
       "Seleção de docinhos finos para festas e eventos. Valores por encomenda.",
+    waMessage:
+      "Olá! Vim pelo site e gostaria de um orçamento de Doces finos para festa. Vou precisar de [quantidade] para [data].",
     image: "assets/images/products/doces-finos.jpg",
     category: "especiais",
     isActive: true,
@@ -187,6 +214,8 @@ const PRODUCTS = [
     name: "Morango do amor",
     description: "Morango coberto por casquinha crocante de brigadeiro.",
     // Sem preço confirmado — não inventar.
+    waMessage:
+      "Olá! Vim pelo site e gostaria de saber mais sobre o Morango do amor. 🍓",
     image: "assets/images/products/morango-do-amor.jpg",
     category: "especiais",
     isActive: true,
@@ -202,6 +231,8 @@ const PRODUCTS = [
       "Sabores: Ferrero Rocher, Kinder Bueno, Ouro Branco, Maracujá com Nutella, Brigadeiro Gourmet e Brigadeiro de Ninho. Pequeno 350g, Médio 700g e Grande 1kg.",
     price: 45.9,
     priceFrom: true,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Chocotone trufado de Natal. Qual sabor e tamanho (350g, 700g ou 1kg)? 🎄",
     image: "assets/images/seasonal/natal-chocotone.jpg",
     category: "natal",
     isSeasonal: true,
@@ -216,6 +247,8 @@ const PRODUCTS = [
     description:
       "Creme Ferrero com base de Nutella, pedaços de Ferrero, biscoito champanhe, castanhas de caju e brigadeiro gourmet ao leite (1L).",
     price: 135.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Delícia de Ferrero Rocher do cardápio de Natal (1L). 🎄",
     image: "assets/images/seasonal/natal-ferrero.jpg",
     category: "natal",
     isSeasonal: true,
@@ -230,6 +263,8 @@ const PRODUCTS = [
     description:
       "Camadas de creme aerado de Ninho, geleia caseira de abacaxi, biscoito champanhe e chantininho com coco tostado (opcional) (1L).",
     price: 125.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Delícia de Abacaxi do cardápio de Natal (1L). 🎄",
     image: "assets/images/seasonal/natal-abacaxi.jpg",
     category: "natal",
     isSeasonal: true,
@@ -243,6 +278,8 @@ const PRODUCTS = [
     description:
       "Creme aerado de brigadeiro gourmet branco trufado com brigadeiro 33% cacau, biscoito champanhe e chantininho com ouro branco (1L).",
     price: 115.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Delícia de Ouro Branco do cardápio de Natal (1L). 🎄",
     image: "assets/images/seasonal/natal-ouro-branco.jpg",
     category: "natal",
     isSeasonal: true,
@@ -256,6 +293,8 @@ const PRODUCTS = [
     description:
       "Mousse aerado de maracujá com merengue suíço, camadas de brigadeiro gourmet 33% cacau e brigadeiro ao leite (1L).",
     price: 110.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Maracujá Trufado do cardápio de Natal (1L). 🎄",
     image: "assets/images/seasonal/natal-maracuja.jpg",
     category: "natal",
     isSeasonal: true,
@@ -269,6 +308,8 @@ const PRODUCTS = [
     description:
       "Base de farofa crocante de biscoitos, mousse de limão em merengue suíço e chantininho com raspas de limão (1L).",
     price: 85.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar a Torta de limão do cardápio de Natal (1L). 🎄",
     image: "assets/images/seasonal/natal-torta-limao.jpg",
     category: "natal",
     isSeasonal: true,
@@ -282,6 +323,8 @@ const PRODUCTS = [
     description:
       "Uvas frescas em creme de brigadeiro gourmet branco, finalizadas com ganache de chocolate blend (1L).",
     price: 85.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Bombom aberto de Uva do cardápio de Natal (1L). 🍇🎄",
     image: "assets/images/products/bombom aberto uva.jpg",
     category: "natal",
     isSeasonal: true,
@@ -295,6 +338,8 @@ const PRODUCTS = [
     description:
       "Morangos frescos com brigadeiro gourmet 33% cacau e cobertura de ganache e brigadeiro ao leite (1L).",
     price: 85.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Bombom aberto de Morango com Brigadeiro do cardápio de Natal (1L). 🍓🎄",
     image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
@@ -308,6 +353,8 @@ const PRODUCTS = [
     description:
       "Morangos frescos em cremoso brigadeiro gourmet de Ninho, finalizados com chantininho (1L).",
     price: 85.9,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Bombom aberto de Morango com Ninho do cardápio de Natal (1L). 🍓🎄",
     image: "assets/images/seasonal/natal-bombom-morango.jpg",
     category: "natal",
     isSeasonal: true,
@@ -321,6 +368,8 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro 33% cacau, brigadeiro ao leite, ninho com Nutella e doce de leite. Preço por unidade — promocional a partir de 30 un.",
     price: 12.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar Alfajores de Natal (lembrancinha). Vou precisar de [quantidade]. 🎄",
     image: "assets/images/seasonal/natal-alfajor.jpg",
     category: "natal",
     isSeasonal: true,
@@ -334,6 +383,8 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro gourmet, brigadeiro Ninho e ninho com Nutella. Preço por unidade — promocional a partir de 30 un.",
     price: 15.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar Brownies recheados de Natal (lembrancinha). Vou precisar de [quantidade]. 🎄",
     image: "assets/images/seasonal/natal-brownie.jpg",
     category: "natal",
     isSeasonal: true,
@@ -347,6 +398,8 @@ const PRODUCTS = [
     description:
       "Sabores: brigadeiro 33% cacau, ao leite, ninho com Nutella, doce de leite, maracujá com Nutella e dois amores. Preço por unidade — promocional a partir de 30 un.",
     price: 15.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar Bombons de Natal (lembrancinha). Vou precisar de [quantidade]. 🎄",
     image: "assets/images/seasonal/natal-bombom-lembrancinha.jpg",
     category: "natal",
     isSeasonal: true,
@@ -363,6 +416,8 @@ const PRODUCTS = [
     name: "Ovo tradicional",
     description:
       "Ovo de chocolate ao leite, embalado com laço. Clássico para presentear.",
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Ovo tradicional de Páscoa. Qual tamanho (250g, 350g ou 500g)? 🐰",
     sizes: [
       { label: "250g", price: 35.0 },
       { label: "350g", price: 50.0 },
@@ -381,6 +436,8 @@ const PRODUCTS = [
     name: "Ovo de colher",
     description:
       "Casca de chocolate recheada com creme no sabor escolhido. Cremoso e para comer de colher.",
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Ovo de colher de Páscoa. Quais sabores e tamanhos tem? 🐰",
     sizes: [
       { label: "250g", price: 55.0 },
       { label: "350g", price: 70.0 },
@@ -401,6 +458,8 @@ const PRODUCTS = [
     name: "Ovo com trufas",
     description:
       "Ovo de chocolate acompanhado de trufas artesanais. Para quem quer um presente mais completo.",
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Ovo com trufas de Páscoa. Qual tamanho? 🐰",
     sizes: [
       { label: "250g", price: 45.0 },
       { label: "350g", price: 60.0 },
@@ -420,6 +479,8 @@ const PRODUCTS = [
     name: "Ovo de coração",
     description:
       "Ovo em formato de coração, uma opção carinhosa e diferente para presentear.",
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Ovo de coração de Páscoa. Qual tamanho? ❤️🐰",
     sizes: [
       { label: "250g", price: 55.0 },
       { label: "350g", price: 70.0 },
@@ -440,6 +501,8 @@ const PRODUCTS = [
     description:
       "Ovo de Páscoa servido em fatias, prático para compartilhar.",
     price: 130.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar um Ovo em fatias de Páscoa. 🐰",
     image: "assets/images/seasonal/Ovo de páscoa em fátias.jpg",
     category: "pascoa",
     isSeasonal: true,
@@ -453,6 +516,8 @@ const PRODUCTS = [
     description:
       "Ovo temático Hot Wheels, perfeito para a criançada. Acompanha brinde.",
     price: 85.0,
+    waMessage:
+      "Olá! Vim pelo site e gostaria de encomendar o Ovo Hot Wheels de Páscoa. 🏎️🐰",
     image: "assets/images/seasonal/Ovo de páscoa hot Wheels.jpg",
     category: "pascoa",
     isSeasonal: true,
