@@ -555,12 +555,15 @@
       }
     }
 
-    function update() {
-      // Alinha pelo primeiro slide da página atual (considera o gap).
+    // Deslocamento (px) da página atual, a partir do 1º slide dela.
+    function baseOffset() {
       const firstIndex = current * perPage();
       const slideEl = track.children[firstIndex];
-      const offset = slideEl ? slideEl.offsetLeft : 0;
-      track.style.transform = "translateX(" + -offset + "px)";
+      return slideEl ? slideEl.offsetLeft : 0;
+    }
+
+    function update() {
+      track.style.transform = "translateX(" + -baseOffset() + "px)";
       dotBtns.forEach(function (d, i) {
         d.classList.toggle("is-active", i === current);
       });
@@ -580,33 +583,66 @@
       goTo(current + 1);
     });
 
-    // Arrastar / swipe no toque e no mouse.
+    // Arrastar / swipe: o trilho acompanha o dedo/mouse em tempo real e
+    // "encaixa" (snap) na página mais próxima ao soltar — movimento fluido.
     let startX = 0;
     let dragging = false;
+    let moved = false;
+
     function onStart(x) {
       startX = x;
       dragging = true;
+      moved = false;
+      track.classList.add("is-dragging"); // remove a transição durante o arraste.
+    }
+    function onMove(x) {
+      if (!dragging) return;
+      const dx = x - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      track.style.transform = "translateX(" + (-baseOffset() + dx) + "px)";
     }
     function onEnd(x) {
       if (!dragging) return;
       dragging = false;
+      track.classList.remove("is-dragging"); // volta a transição suave (snap).
       const dx = x - startX;
-      if (Math.abs(dx) > 40) {
-        goTo(current + (dx < 0 ? 1 : -1));
-      }
+      const threshold = viewport.getBoundingClientRect().width * 0.15;
+      if (dx <= -threshold) goTo(current + 1);
+      else if (dx >= threshold) goTo(current - 1);
+      else update(); // volta encaixado na página atual.
     }
+
     viewport.addEventListener("touchstart", function (e) {
       onStart(e.touches[0].clientX);
+    }, { passive: true });
+    viewport.addEventListener("touchmove", function (e) {
+      onMove(e.touches[0].clientX);
     }, { passive: true });
     viewport.addEventListener("touchend", function (e) {
       onEnd(e.changedTouches[0].clientX);
     });
     viewport.addEventListener("mousedown", function (e) {
+      e.preventDefault();
       onStart(e.clientX);
+    });
+    window.addEventListener("mousemove", function (e) {
+      onMove(e.clientX);
     });
     window.addEventListener("mouseup", function (e) {
       onEnd(e.clientX);
     });
+    // Impede que o clique de abrir o lightbox dispare logo após arrastar.
+    viewport.addEventListener(
+      "click",
+      function (e) {
+        if (moved) {
+          e.stopPropagation();
+          e.preventDefault();
+          moved = false;
+        }
+      },
+      true
+    );
 
     // Teclado quando o carrossel está focado.
     host.setAttribute("tabindex", "0");
