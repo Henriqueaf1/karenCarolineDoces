@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.karencarolinedoces.com.br/sitemap.xml
+Sitemap: https://kcdoces.com.br/sitemap.xml
