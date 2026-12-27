@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logotipo Tirzah Doceria — versão para fundos escuros (creme/dourado).
+  Mesma composição da versão principal, com lettering claro para contraste.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" role="img"
+     aria-label="Tirzah Doceria">
+  <defs>
+    <style>
+      .tz-word-l {
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        font-weight: 600;
+        fill: #f7f2e9;
+      }
+      .tz-sub-l {
+        font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.44em;
+        fill: #c6a36a;
+      }
+    </style>
+  </defs>
+
+  <text class="tz-word-l" x="280" y="92" font-size="104" text-anchor="middle">TIRZAH</text>
+
+  <g transform="translate(174 20)">
+    <path d="M6.6 0C2.9 3.1 0.5 7.6 0.5 12.4c0 4.8 2.4 9.3 6.1 12.4 3.7-3.1 6.1-7.6 6.1-12.4C12.7 7.6 10.3 3.1 6.6 0Z"
+          fill="#c6a36a"/>
+    <path d="M6.6 3.6v17.6" stroke="#493426" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <line x1="150" y1="128" x2="208" y2="128" stroke="#c6a36a" stroke-width="1" opacity="0.7"/>
+  <line x1="352" y1="128" x2="410" y2="128" stroke="#c6a36a" stroke-width="1" opacity="0.7"/>
+
+  <text class="tz-sub-l" x="280" y="133" font-size="19" text-anchor="middle">DOCERIA ARTESANAL</text>
+</svg>

@@ -6,8 +6,8 @@
    ========================================================================== */
 
 const BUSINESS = {
-  name: "Karen Caroline Doces Artesanais",
-  shortName: "Karen Caroline Doces",
+  name: "Tirzah Doceria",
+  shortName: "Tirzah",
   segment: "Confeitaria artesanal",
 
   whatsapp: {

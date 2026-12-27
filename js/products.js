@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Karen Caroline Doces — Dados do catálogo (fonte central)
    Renderizado dinamicamente por main.js.
 
